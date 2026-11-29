@@ -10,17 +10,16 @@ import { DataContext } from '../../Components/DataContext'
 
 function PageDemo() {
 
-  const { loginValidate, activePageDemo, setActivePageDemo, setActivePageMain, setActivePageMulti, setActivePageThreeMulti, activePageFormsQuestionsOptions, 
-    setActivePageFormsQuestionsOptions, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer } = useOutletContext()
-
   const { setGetApi, questionDemo, optionDemo } = useContext(DataContext)
+
+  const { loginValidate, activePageDemo, setActivePageDemo, setActivePageMain, setActivePageMulti, setActivePageThreeMulti, activePageFormsQuestionsOptions, 
+    setActivePageFormsQuestionsOptions, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, setOptionNumberId } = useOutletContext()
 
   const [answerDescriptionDisplay, setAnswerDescriptionDisplay] = useState(styles.invisibleAnswerDescription)
   const [descriptionDisplay, setDescriptionDisplay] = useState(styles.invisibleDescription)
 
   useEffect(() => {
-    // tornar a página ativa ao entrar na rota dela e desativa as demais
-    setActivePageDemo(true)
+    setActivePageDemo(true) // tornar a página ativa ao entrar na rota dela e desativa as demais
 
     setActivePageMain(false) 
     setActivePageMulti(false) 
@@ -39,6 +38,11 @@ function PageDemo() {
     setTimeout(() => setGetApi(false), 300)
 
   }, [setGetApi])
+
+  useEffect(() => {
+    setOptionNumberId([0, 0])
+
+  }, [setOptionNumberId])
 
   return (
     <div className={styles.pageDemoStyles}>
@@ -67,21 +71,13 @@ function PageDemo() {
           {/* reutilizando componentes da página Main */}
           <Header />
 
-          <Main 
-            question={questionDemo.questionText}
-            answer={questionDemo.correctAnswer}
-            iconDescription={questionDemo.iconDescription}
-            imageDescription={questionDemo.imageDescription}
-            description={questionDemo.description}
-            questionNumber={questionDemo.questionNumber}
-            elementId={questionDemo.id}
+          <Main
             answerDescriptionDisplay={answerDescriptionDisplay}
             setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
             descriptionDisplay={descriptionDisplay}
             setDescriptionDisplay={setDescriptionDisplay}             
             questionMain={questionDemo}
-            optionMain={optionDemo}                
-            optionMainNumberId={[0, 0]}
+            optionMain={optionDemo}            
             optNum1={0}
             optNum2={1}
             optNum3={2}

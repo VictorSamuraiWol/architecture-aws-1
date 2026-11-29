@@ -12,8 +12,8 @@ import { Link, useOutletContext } from 'react-router-dom'
 import { FaPlusCircle } from "react-icons/fa"
 import { IoTimerSharp } from "react-icons/io5"
 
-function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumberId, questionMulti, setQuestionMulti, 
-  optionMulti, optionMultiNumberId, setAnswerDescriptionDisplay, setDescriptionDisplay }) {
+function MenuTools({ questionMain, setQuestionMain, optionMain, setOptionMain, optionNumberId, questionMulti, setQuestionMulti, 
+  optionMulti, setOptionMulti, setAnswerDescriptionDisplay, setDescriptionDisplay, nextNewQuestion }) {
 
   // pegando as variáveis através do 'useContext' do componente 'DataContext'
   const { listUnicQuestionsContext, listUnicOptionsContext, listMultiQuestionsContext, listMultiOptionsContext, listThreeMultiQuestionsContext, listThreeMultiOptionsContext, deleteApi, setDeleteApi, ableDisableMenuTools, setAbleDisableMenuTools } = useContext(DataContext)
@@ -60,8 +60,8 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
   }
 
   // função que deleta a opção de única escolha atual
-  async function onDeleteOption(optionMainNumberId) {
-    const url = `http://localhost:3001/listOptionsMain/${optionMainNumberId[1]}`
+  async function onDeleteOption(optionNumberId) {
+    const url = `http://localhost:3001/listOptionsMain/${optionNumberId[1]}`
 
     const options = {
         method: "DELETE",
@@ -116,8 +116,8 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
   }
 
   // função que deleta a opção de múltipla escolha atual
-  async function onDeleteOptionMulti(optionMultiNumberId) {
-    const url = `http://localhost:3001/listOptionsMulti/${optionMultiNumberId[1]}`
+  async function onDeleteOptionMulti(optionNumberId) {
+    const url = `http://localhost:3001/listOptionsMulti/${optionNumberId[1]}`
 
     const options = {
         method: "DELETE",
@@ -172,8 +172,8 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
   }
 
   // função que deleta a opção de múltipla escolha atual
-  async function onDeleteOptionThreeMulti(optionMultiNumberId) {
-    const url = `http://localhost:3001/listOptionsThreeMulti/${optionMultiNumberId[1]}`
+  async function onDeleteOptionThreeMulti(optionNumberId) {
+    const url = `http://localhost:3001/listOptionsThreeMulti/${optionNumberId[1]}`
 
     const options = {
         method: "DELETE",
@@ -235,7 +235,7 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
     } else {
       if (listMatchedQuestionsOptions().length === 1) {
         onDeleteQuestion(questionMain)
-        onDeleteOption(optionMainNumberId)
+        onDeleteOption(optionNumberId)
         setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
         setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
         console.log('Deleted successfully!')
@@ -258,12 +258,13 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
 
       } else if (listMatchedQuestionsOptions().length > 1) { // só deletar se tiver pelo menos 3 ou mais questões e opções da página Main       
         onDeleteQuestion(questionMain)
-        onDeleteOption(optionMainNumberId)
+        onDeleteOption(optionNumberId)
         setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
         setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
         console.log('Deleted successfully!')
         setDeleteApi(!deleteApi)
         setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página, retorna ao valor inicial
+        nextNewQuestion(activePopupDelete, optionNumberId[0]) // gera uma nova questão ao deletar a atual
       
       } 
       
@@ -274,7 +275,7 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
   function deleteMulti() { // função que deleta a questão e opção correspondente da página 'PageMulti'
     if (listMatchedQuestionsOptions().length === 1) { // só deletar se tiver pelo menos 3 ou mais questões e opções da página Multi
       onDeleteQuestionMulti(questionMulti)
-      onDeleteOptionMulti(optionMultiNumberId)
+      onDeleteOptionMulti(optionNumberId)
       setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
       setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
       console.log('Deleted successfully!')
@@ -297,12 +298,13 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
     
     } else if (listMatchedQuestionsOptions().length > 1) { // só deletar se tiver pelo menos 3 ou mais questões e opções da página Main       
       onDeleteQuestionMulti(questionMulti)
-      onDeleteOptionMulti(optionMultiNumberId)
+      onDeleteOptionMulti(optionNumberId)
       setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
       setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
       console.log('Deleted successfully!')
       setDeleteApi(!deleteApi)
       setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página, retorna ao valor inicial
+      nextNewQuestion(activePopupDelete, optionNumberId[0]) // gera uma nova questão ao deletar a atual
     
     } 
 
@@ -311,7 +313,7 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
   function deleteThreeMulti() { // função que deleta a questão e opção correspondente da página 'PageThreeMulti'
     if (listMatchedQuestionsOptions().length === 1) { // só deletar se tiver pelo menos 3 ou mais questões e opções da página Multi
       onDeleteQuestionThreeMulti(questionMulti)
-      onDeleteOptionThreeMulti(optionMultiNumberId)
+      onDeleteOptionThreeMulti(optionNumberId)
       setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
       setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
       console.log('Deleted successfully!')
@@ -334,12 +336,13 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
     
     } else if (listMatchedQuestionsOptions().length > 1) { // só deletar se tiver pelo menos 3 ou mais questões e opções da página Main       
       onDeleteQuestionThreeMulti(questionMulti)
-      onDeleteOptionThreeMulti(optionMultiNumberId)
+      onDeleteOptionThreeMulti(optionNumberId)
       setAnswerDescriptionDisplay(styles.invisibleAnswerDescription) // tornar a resposta da próxima questão invisível
       setDescriptionDisplay(styles.invisibleDescription) // tornar a descrição da próxima questão invisível
       console.log('Deleted successfully!')
       setDeleteApi(!deleteApi)
       setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página, retorna ao valor inicial
+      nextNewQuestion(activePopupDelete, optionNumberId[0]) // gera uma nova questão ao deletar a atual
     
     }
 
@@ -391,10 +394,11 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
           setQuestionMain={setQuestionMain} 
           questionMulti={questionMulti}
           setQuestionMulti={setQuestionMulti}
-          optionMain={optionMain} 
+          optionMain={optionMain}
+          setOptionMain={setOptionMain}
           optionMulti={optionMulti}
-          optionMainNumberId={optionMainNumberId}
-          optionMultiNumberId={optionMultiNumberId}
+          setOptionMulti={setOptionMulti}
+          optionNumberId={optionNumberId}
           activeDescriptionIcon={activeDescriptionIcon}
           setActiveDescriptionIcon={setActiveDescriptionIcon}
         />
@@ -422,6 +426,8 @@ function MenuTools({ questionMain, setQuestionMain, optionMain, optionMainNumber
             setQuestionMain={setQuestionMain}
             questionMulti={questionMulti}
             setQuestionMulti={setQuestionMulti}
+            setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
+            setDescriptionDisplay={setDescriptionDisplay}
           />
 
         </div>

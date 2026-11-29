@@ -1,5 +1,6 @@
 .newQuestionsOptionsPage {
     background-color: var(--color-first);
+    box-sizing: border-box;    
 }
 
 .invisible {

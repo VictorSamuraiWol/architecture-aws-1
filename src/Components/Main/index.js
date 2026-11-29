@@ -10,21 +10,22 @@ import PopupRepeatedAlternatives from '../Popups/PopupRepeatedAlternatives'
 import PopupAlertMessage from '../Popups/PopupAlertMessage'
 import { useContext, useEffect, useState } from 'react'
 import { DataContext } from '../DataContext'
-import { Link, useOutletContext } from 'react-router-dom'
+import { useOutletContext } from 'react-router-dom'
 
 function Main({ 
-    question, answer, iconDescription, description, questionNumber, answerDescriptionDisplay, descriptionDisplay, 
-    setAnswerDescriptionDisplay, setDescriptionDisplay, questionMain, setQuestionMain, 
-    optionMain, optionMainNumberId, optNum1, optNum2, optNum3, optNum4, optNum5, activePageDemo, activePageMain
+    answerDescriptionDisplay, setAnswerDescriptionDisplay, descriptionDisplay, setDescriptionDisplay, questionMain, setQuestionMain, 
+    optionMain, setOptionMain, optNum1, optNum2, optNum3, optNum4, optNum5, activePageDemo, activePageMain
 }) {
 
     // pegando as variáveis através do 'useContext' do componente 'DataContext'
-    const { listUnicQuestionsContext, listUnicQuestionsContextLength, listUnicOptionsContext, listUnicOptionsContextLength, 
-        listMultiQuestionsContext, listMultiQuestionsContextLength, listMultiOptionsContext, listMultiOptionsContextLength, 
-        listThreeMultiQuestionsContext, listThreeMultiQuestionsContextLength, listThreeMultiOptionsContext, listThreeMultiOptionsContextLength } = useContext(DataContext)
+    const { listUnicQuestionsContext, listUnicQuestionsContextLength, listUnicOptionsContext, listMultiQuestionsContext, listMultiQuestionsContextLength, 
+        listMultiOptionsContext, listThreeMultiQuestionsContext, listThreeMultiQuestionsContextLength, listThreeMultiOptionsContext
+        } = useContext(DataContext)
 
-    const { activePopupZeroTimerMainAlert, setActivePopupZeroTimerMainAlert, questionAnswerButtonNextMain, setQuestionAnswerButtonNextMain, numberRandomPath, 
-        setActivePauseTimer, zeroImage } = useOutletContext()
+    const { activePopupZeroTimerMainAlert, setActivePopupZeroTimerMainAlert, questionAnswerButtonNextMain, setQuestionAnswerButtonNextMain, 
+        setActivePauseTimer, zeroImage, listRemoveNumbersQuestions, setListRemoveNumbersQuestions, setActivateNavigateDefault, setPathNavigate,
+        setNewListNumbersQuestions, setIndiceRandomList, whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, optionNumberId, 
+        setOptionNumberId, activeSearchTools, questionFilter, optionFilter, setActiveSearchTools } = useOutletContext()
 
     const [captureValue, setCaptureValue] = useState('')
     const [optionColorStyle] = useState(styles.optionColorMain)
@@ -40,26 +41,53 @@ function Main({
     const [repeatedNumbersList, setRepeatedNumbersList] = useState(false) // ativa o componente PopupAlertMessage
 
     const [item, setItem] = useState('') // captura o item correto
-
-    const [numberPath, setNumberPath] = useState(null) // Gera um número aleatório entre 1 e 4 dependendo dos tipos de questões disponíveis
-
+    
     const [listAllIdsQuestions] = useState([...listUnicQuestionsContext.map(q => q.id), ...listMultiQuestionsContext.map(q => q.id), ...listThreeMultiQuestionsContext.map(q => q.id)])
-
+    
     const [listAllIdsOptions] = useState([...listUnicOptionsContext.map(o => o.id), ...listMultiOptionsContext.map(o => o.id), ...listThreeMultiOptionsContext.map(o => o.id)])
+    
+    const [listAllQuestions] = useState([...listUnicQuestionsContext.map(q => q), ...listMultiQuestionsContext.map(q => q), ...listThreeMultiQuestionsContext.map(q => q)])
 
-    const [listAllNumbersQuestions] = useState([...listUnicQuestionsContext.map(q => q.questionNumber), ...listMultiQuestionsContext.map(q => q.questionNumber), ...listThreeMultiQuestionsContext.map(q => q.questionNumber)])
+    const [listAllOptions] = useState([...listUnicOptionsContext.map(o => o), ...listMultiOptionsContext.map(o => o), ...listThreeMultiOptionsContext.map(o => o)])
+
+    const [listAllNumbersQuestions] = useState([...listUnicQuestionsContext.map(q => q.questionNumber), ...listMultiQuestionsContext.map(q => q.questionNumber), ...listThreeMultiQuestionsContext.map(q => q.questionNumber)]) // lista de todos os números das questões
 
     const [listAllNumbersOptions] = useState([...listUnicOptionsContext.map(o => o.optionNumber), ...listMultiOptionsContext.map(o => o.optionNumber), ...listThreeMultiOptionsContext.map(o => o.optionNumber)])
 
-    useEffect(() => {
-        setNumberPath(numberRandomPath())
-
-    }, [numberRandomPath])
+    const [activePopupCompleteAllQuestions, setActivePopupCompleteAllQuestions] = useState(false)
 
     useEffect(() => {
         setQuestionAnswerButtonNextMain(false)
 
     }, [setQuestionAnswerButtonNextMain])
+
+    useEffect(() => {
+        if (activeSearchTools) {
+            setWhatNextQuestion(questionFilter)
+            setWhatNextOption([optionFilter.optionA, optionFilter.optionB, optionFilter.optionC, optionFilter.optionD, optionFilter.optionE, optionFilter.optionF].filter(o => o))
+            setActiveSearchTools(false) // desativa a questão capturada pela pesquisa no menu, logo após renderizar a página, uma vez que foi utilizada
+
+        } else {
+            setQuestionMain && setQuestionMain(whatNextQuestion)
+            setOptionMain && setOptionMain(whatNextOption)
+
+        }
+
+    }, [setQuestionMain, setOptionMain, whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, activeSearchTools, questionFilter, optionFilter, 
+        setActiveSearchTools])
+
+    useEffect(() => {
+        if ((listRemoveNumbersQuestions.length === listAllNumbersQuestions.length) && (listRemoveNumbersQuestions.length !== 0 && listAllNumbersQuestions.length !==0)) {
+            setActivePopupCompleteAllQuestions(true)
+
+            setTimeout(() => {
+                setListRemoveNumbersQuestions([]) // para dar tempo de habilitar o PopupCompleteAllQuestions
+
+            }, 300)
+
+        }
+
+    }, [listRemoveNumbersQuestions, listAllNumbersQuestions, setListRemoveNumbersQuestions])
 
     function repeatedIdsNumbers(idsQuestions, idsOptions) { // função que verifica se existem IDs repetidos no banco de dados
         const countQuestions = {};
@@ -108,122 +136,82 @@ function Main({
 
     }
 
-    function generateNextQuestion() { // função para gerar uma nova questão para a página Main
-        const listFilterMain = listUnicQuestionsContext
-            .filter(question => question.questionNumber !== questionMain.questionNumber)
+    function nextNewQuestion(activePopupDelete, number) {
+        let listNumbers = listAllNumbersQuestions
+        let listRemove = listRemoveNumbersQuestions
+        let newList = listNumbers.filter(n => !listRemove.includes(n))
+        let indiceRandom = Math.floor(Math.random() * newList.length)
+        let remove = []
+        let tags
+        let tagFilter
 
-        activePageMain && setQuestionMain(listFilterMain[Math.floor(Math.random() * listFilterMain.length)]) // nova questão
-        
-        setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
-        setDescriptionDisplay(styles.invisibleDescription)
+        if (activePageDemo && !listUnicQuestionsContextLength && !listMultiQuestionsContextLength && !listThreeMultiQuestionsContextLength && !activePopupDelete) { // verificado na página Demo
+            setNoDataAlert(true)
 
-    }
-
-    function numbersOneTwoGenerateNewQuestion() { // se numberPath for igual a 1 ou 2 executará a função 'generateNewQuestionMain()' ao clicar 
-        if (repeatedIdsNumbers(listAllIdsQuestions, listAllIdsOptions).length > 0) { 
-            // utilizando a função que checa as IDs das questões e opções
+        } else if (!activePopupDelete && repeatedIdsNumbers(listAllIdsQuestions, listAllIdsOptions).length > 0) { // utilizando a função que checa as IDs das questões e opções, verificado na página Demo
             setRepeatedIdsList(true)
         
-        } else if (repeatedIdsNumbers(listAllNumbersQuestions, listAllNumbersOptions).length > 0) { 
-            // utilizando a função que checa os números das questões e opções
+        } else if (!activePopupDelete && repeatedIdsNumbers(listAllNumbersQuestions, listAllNumbersOptions).length > 0) { // utilizando a função que checa os números das questões e opções, verificado na página Demo
             setRepeatedNumbersList(true)
 
+        } else if (!activePopupDelete && !questionAnswerButtonNextMain) { // verifica se a questão já foi respondida antes de mudar de questão
+            setAnswerMainQuestionAlert(true)
+    
         } else {
-            if (listUnicQuestionsContextLength >= 2 && questionAnswerButtonNextMain && (numberPath === 1 || numberPath === 2)) {
-                generateNextQuestion()
+            remove.push(newList[indiceRandom])
+
+            const question = listAllQuestions.filter(q => number ? 
+                q.questionNumber !== number && q.questionNumber === `${newList[indiceRandom]}` // retirar o número da questão que foi deletado no MenuTools
+                : 
+                q.questionNumber === `${newList[indiceRandom]}`)[0]
+
+            const option = listAllOptions.filter(o => number ? 
+                o.optionNumber !== number && o.optionNumber === `${newList[indiceRandom]}` // retirar o número da opção que foi deletado no MenuTools
+                : 
+                o.optionNumber === `${newList[indiceRandom]}`)[0]
+            
+            // capturar as variáveis para serem guardadas na página base
+            setListRemoveNumbersQuestions(prev => [...prev, remove[0]])
+            setIndiceRandomList(indiceRandom)
+            setNewListNumbersQuestions(newList)
+            setWhatNextQuestion(question) // capturar a questão
+            setWhatNextOption([option.optionA, option.optionB, option.optionC, option.optionD, option.optionE, option.optionF].filter(o => o)) // capturar a lista de opções
+            setOptionNumberId([option.optionNumber, option.id])
+
+            if (question) {
+                // fitrar pelas tags
+                tags = question.tags
+                tagFilter = tags?.filter(tag => tag === 'demo' || tag === 'main' || tag === 'multi' || tag === 'threeMulti')[0] // filtra as tags descritas
     
-            } else if (!questionAnswerButtonNextMain) { // condição: se a questão da página Main não foi respondida
-                setAnswerMainQuestionAlert(true)
+                if (tagFilter === 'main') {
+                    setActivateNavigateDefault(true)
+                    setPathNavigate('/page-main')
     
-            } else if (activePageDemo && !listUnicQuestionsContextLength && !listMultiQuestionsContextLength && !listThreeMultiQuestionsContextLength) {
-                setNoDataAlert(true)
+                    if (activePageMain) { // se tiver na mesma página atualizar por aqui
+                        setQuestionMain(question)
+                        setOptionMain(option)
     
+                        // torna invisível a resposta e a descrição ao trocar de questão
+                        setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
+                        setDescriptionDisplay(styles.invisibleDescription)
+    
+                    }
+    
+                } else if (tagFilter === 'multi') {
+                    setActivateNavigateDefault(true)
+                    setPathNavigate('/page-multi')
+    
+                } else if (tagFilter === 'threeMulti') {
+                    setActivateNavigateDefault(true)
+                    setPathNavigate('/page-three-multi')
+    
+                }
+    
+                setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página retornando ao valor inicial, pois ao respoder ele sempre pausa
+
             }
-    
-            setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página, retorna ao valor inicial
 
         }
-
-    }
-
-    function ableNextPage() { // função que habilita a próxima rota
-        let able = null
-        // obs: numberPath => 1 ou 2 ('/page-main'), 3 ('/page-multi') e 4 ('/page-three-multi')
-
-        if (activePageDemo && (numberPath === 1 || numberPath === 2) && listUnicQuestionsContextLength > 0 && listUnicOptionsContextLength > 0 
-        && questionAnswerButtonNextMain) {
-            able = '/page-main'
-
-        } else if (activePageDemo && (numberPath === 1 || numberPath === 2) && listUnicQuestionsContextLength === 0 && listUnicOptionsContextLength === 0 
-        && questionAnswerButtonNextMain) {
-            if (listMultiQuestionsContextLength > 0 && listMultiOptionsContextLength > 0) {
-                able = '/page-multi'
-
-            } else if (listThreeMultiQuestionsContextLength > 0 && listThreeMultiOptionsContextLength > 0) {
-                able = '/page-three-multi'
-
-            } else {
-                able = '/'
-
-            }
- 
-        } else if (activePageDemo && numberPath === 3 && listUnicQuestionsContextLength === 0 && listMultiQuestionsContextLength > 0 && listThreeMultiQuestionsContextLength === 0 && questionAnswerButtonNextMain) {
-            able = '/page-multi'
-
-        } else if (activePageDemo && numberPath === 4 && listUnicQuestionsContextLength === 0 && listMultiQuestionsContextLength === 0 && listThreeMultiQuestionsContextLength > 0 && questionAnswerButtonNextMain) {
-            able = '/page-three-multi'
-
-        } else if (activePageMain && (numberPath === 1 || numberPath === 2) && listUnicQuestionsContextLength === 1 && listUnicOptionsContextLength === 1 
-        && questionAnswerButtonNextMain) {
-            if (listMultiQuestionsContextLength > 0 && listMultiOptionsContextLength > 0) {
-                able = '/page-multi'
-
-            } else if (listThreeMultiQuestionsContextLength > 0 && listThreeMultiOptionsContextLength > 0) {
-                able = '/page-three-multi'
-                
-            } else {
-                able = '/'
-
-            }
-
-        } else if (activePageMain && (numberPath === 1 || numberPath === 2) && listUnicQuestionsContextLength === 0 && listUnicOptionsContextLength === 0 
-        && questionAnswerButtonNextMain) {
-            if (listMultiQuestionsContextLength > 0 && listMultiOptionsContextLength > 0) {
-                able = '/page-multi'
-
-            } else if (listThreeMultiQuestionsContextLength > 0 && listThreeMultiOptionsContextLength > 0) {
-                able = '/page-three-multi'
-                
-            } else {
-                able = '/'
-
-            }
-
-        } else if (activePageMain && (numberPath === 1 || numberPath === 2) && listUnicQuestionsContextLength > 1 && listUnicOptionsContextLength > 1 
-        && questionAnswerButtonNextMain) {
-            able = '/page-main'
-
-        } else if (numberPath === 3 && listMultiQuestionsContextLength > 0 && listMultiOptionsContextLength > 0 && questionAnswerButtonNextMain) {
-            able = '/page-multi'
-
-        } else if (numberPath === 3 && listMultiQuestionsContextLength === 0 && listMultiOptionsContextLength === 0 && questionAnswerButtonNextMain) {
-            if (listThreeMultiQuestionsContextLength > 0 && listThreeMultiOptionsContextLength > 0) {
-                able = '/page-three-multi'
-
-            } else {
-                able = '/'
-
-            }
-
-        } else if (numberPath === 4 && listThreeMultiQuestionsContextLength > 0 && listThreeMultiOptionsContextLength > 0 && questionAnswerButtonNextMain) {
-            able = '/page-three-multi'
-
-        } else if (numberPath === 4 && listThreeMultiQuestionsContextLength === 0 && listThreeMultiOptionsContextLength === 0 && questionAnswerButtonNextMain) {
-            able = '/'
-
-        }
-                        
-        return able
 
     }
 
@@ -240,19 +228,21 @@ function Main({
                 </div>
 
                 <div className={styles.containerQuestionMenuTools}>
-                    <Question 
-                        question={question}
-                        questionNumber={questionNumber}
-                        questionMain={questionMain}           
+                    <Question
+                        questionMain={questionMain} 
+                        question={questionMain.questionText}
+                        questionNumber={questionMain.questionNumber}
                     />
 
                     <MenuTools 
                         questionMain={questionMain} 
                         setQuestionMain={setQuestionMain} 
-                        optionMain={optionMain}            
-                        optionMainNumberId={optionMainNumberId}
+                        optionMain={optionMain}
+                        setOptionMain={setOptionMain}           
+                        optionNumberId={optionNumberId}
                         setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
                         setDescriptionDisplay={setDescriptionDisplay}
+                        nextNewQuestion={nextNewQuestion}
                     />
 
                 </div>
@@ -273,7 +263,7 @@ function Main({
                     answerDescriptionDisplay={answerDescriptionDisplay}
                     setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
                     descriptionDisplay={descriptionDisplay}
-                    answer={answer}
+                    answer={questionMain.correctAnswer}
                     optionColorStyle={optionColorStyle}
                     optionValidateStyle={optionValidateStyle}
                     optionInvalidateStyle={optionInvalidateStyle}
@@ -295,29 +285,19 @@ function Main({
 
                 <AnswerDescription
                     questionMain={questionMain}
-                    answer={answer}
-                    iconDescription={iconDescription}
-                    description={description}
+                    answer={questionMain.correctAnswer}
+                    iconDescription={questionMain.iconDescription}
+                    description={questionMain.description}
                     answerDescriptionDisplay={answerDescriptionDisplay}
                     descriptionDisplay={descriptionDisplay}
                     setDescriptionDisplay={setDescriptionDisplay}
                     item={item}
                 />
 
-                <Link
-                    to={(repeatedIdsNumbers(listAllIdsQuestions, listAllIdsOptions).length > 0 || repeatedIdsNumbers(listAllNumbersQuestions, listAllNumbersOptions).length > 0) // primeiro checa se tem algum número ou ID repetidos no banco de dados
-                        ? 
-                        null 
-                        : 
-                        ableNextPage()
-                    } 
-                        // se tiver IDs repetidas não mudará de questão até ajustar o banco de dados
-                >
-                    <ButtonNext
-                        onClick={numbersOneTwoGenerateNewQuestion} 
-                        questionAnswerButtonNextMain={questionAnswerButtonNextMain}
-                    />
-                </Link>
+                <ButtonNext
+                    onClick={nextNewQuestion}
+                    questionAnswerButtonNextMain={questionAnswerButtonNextMain}
+                />
             
                 <ModalResults />
 
@@ -368,6 +348,14 @@ function Main({
                         <PopupAlertMessage 
                             text={`Duplicate numbers found (Numbers: ${uniqueNumbers()}) in your database. Please fix them.`}
                             activePopup={setRepeatedNumbersList}
+                            specificStyles={styles.popupAlertMessage}
+                        />
+                    }
+
+                    {activePopupCompleteAllQuestions &&
+                        <PopupAlertMessage 
+                            text={'Last question. Restarting after this one.'}
+                            activePopup={setActivePopupCompleteAllQuestions}
                             specificStyles={styles.popupAlertMessage}
                         />
                     }

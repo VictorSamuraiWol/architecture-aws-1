@@ -10,9 +10,8 @@ import { useOutletContext } from 'react-router-dom'
 import { DataContext } from '../../Components/DataContext'
 
 function PageThreeMulti() {
-    
-    const [optionThreeMulti, setOptionThreeMulti] = useState([]) // mapear todas as opções da página multi    
-    const [optionThreeMultiNumberId, setOptionThreeMultiNumberId] = useState([]) // capturar o número e a ID da opção de múltipla escolha atual do componente MultiMain
+        
+    // const [optionThreeMultiNumberId, setOptionThreeMultiNumberId] = useState([]) // capturar o número e a ID da opção de múltipla escolha atual do componente MultiMain
     const [optNum1, setOptNum1] = useState('')
     const [optNum2, setOptNum2] = useState('')
     const [optNum3, setOptNum3] = useState('')
@@ -23,32 +22,17 @@ function PageThreeMulti() {
     const [descriptionDisplay, setDescriptionDisplay] = useState(styles.invisibleDescription)
 
     // pegando as variáveis através do 'useContext' do componente 'DataContext'
-    const { listThreeMultiQuestionsContext, listThreeMultiQuestionsContextLength, listThreeMultiOptionsContext, loading, setLoading } = useContext(DataContext)
+    const { loading } = useContext(DataContext)
 
     // pegando a variável booleana para habilitar ou desabilitar tudo quando tiver conectado ou não com a api usando 'useOutletContext()' da página base e o número random da questão anterior que foi respondida
     const { activePageFormsQuestionsOptions, setActivePageFormsQuestionsOptions, setActivePageMain, setActivePageMulti, setActivePageDemo, setActivePageThreeMulti, 
-        loginValidate, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, questionFilter, activeSearchTools, setActiveSearchTools } = useOutletContext()
+        loginValidate, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, whatNextQuestion, whatNextOption } = useOutletContext()
 
-    function whatNextQuestionThreeMulti() { // qual a próxima questão, se é pela pesquisa no Menu ou pelo sistema randômico
-        let question
-
-        if (activeSearchTools) {
-            question = questionFilter // pesquisa no Menu
-
-        }  else {
-            question = listThreeMultiQuestionsContext[Math.floor(Math.random() * listThreeMultiQuestionsContextLength)] // sistema randômico
-
-        }
-
-        return question
-
-    }
-
-    const [questionThreeMulti, setQuestionThreeMulti] = useState(whatNextQuestionThreeMulti())
+    const [questionThreeMulti, setQuestionThreeMulti] = useState(whatNextQuestion)
+    const [optionThreeMulti, setOptionThreeMulti] = useState(whatNextOption)
 
     useEffect(() => {
-        // tornar a página ativa ao entrar na rota dela e desativa as demais
-        setActivePageThreeMulti(true)
+        setActivePageThreeMulti(true) // tornar a página ativa ao entrar na rota dela e desativa as demais
         
         setActivePageDemo(false)
         setActivePageMain(false)
@@ -85,69 +69,6 @@ function PageThreeMulti() {
 
     }, [])
 
-    useEffect(() => { // mapeando todas as opções para procurar a opção que possue o mesmo número da questão e mostra-la na tela junto com a questão        
-        // para garantir que todos os atributos sejam capturados antes de mostrar na tela e sejam 'opções' para a questão
-
-        if (!listThreeMultiQuestionsContext || !listThreeMultiOptionsContext || !questionThreeMulti) return     
-
-        function questionThreeMultiOptionMatch() { // função que procura uma questão com sua opção correspondente, evitando aparcer uma questão que não tenha opção
-            let matchedQuestion = null
-            let matchedOption = null
-
-            setLoading(true) // habilita o componente 'Loader'
-
-            // tenta corresponder diretamente com a questão atual
-            matchedOption = listThreeMultiOptionsContext
-                            .filter(options => options.optionNumber !== '')
-                            .find(option => { // retorna uma opção que tenha uma questão correspondente
-
-                return ((option.optionNumber === questionThreeMulti.questionNumber))
-
-            })
-     
-            // Se não encontrou, tenta corresponder via lista de questões
-            if (!matchedOption) { // se a opção não tiver questão correspondente, procura uma nova questão e opção correspondentes
-                listThreeMultiOptionsContext
-                    .filter(options => options.optionNumber !== '')
-                    .forEach(option => {
-                        matchedQuestion = listThreeMultiQuestionsContext
-                            .filter(questions => questions.questionNumber !== '')
-                            .find(question => { // retorna uma questão que tenha uma opção correspondente
-
-                            return ((question.questionNumber === option.optionNumber))
-                    })
-
-                    if (matchedQuestion) { // se a questão tiver uma opção correspondente, captura a opção
-                        matchedOption = option // armazena a opção correspondente
-                        setQuestionThreeMulti(matchedQuestion) // atualizando a questão
-                        setLoading(false) // desabilita o componente 'Loader'
-                        
-                    }
-                })
-
-            } else if (matchedOption) { // se tiver opção, não precisa mudar a questão
-                // atualizando a opção correspondente
-                setOptionThreeMulti([matchedOption.optionA, matchedOption.optionB, matchedOption.optionC, matchedOption.optionD, matchedOption.optionE, matchedOption.optionF]) // atualizando a opção
-                setOptionThreeMultiNumberId([matchedOption.optionNumber, matchedOption.id]) // capturar o número e o id da opção atual
-                setLoading(false) // desabilita o componente 'Loader'
-
-            } else {
-                console.error('No option with a corresponding question was found. Create a new question or option using the same number to ensure proper mapping.')
-
-            }
-
-        }
-        
-        // chamando a função que busca uma questão e a opção correspondentes, com base na 'questionThreeMulti' da página Multi
-        questionThreeMultiOptionMatch()
-
-    }, [listThreeMultiQuestionsContext, listThreeMultiQuestionsContextLength, listThreeMultiOptionsContext, questionThreeMulti, setQuestionThreeMulti, setOptionThreeMulti, setOptionThreeMultiNumberId, setLoading])
-    
-    useEffect(() => {
-        setActiveSearchTools(false) // desativa a questão capturada pela pesquisa no menu, logo após renderizar a página, uma vez que foi utilizada
-
-    }, [setActiveSearchTools])
-
     return(
         <div>
             <div
@@ -179,13 +100,7 @@ function PageThreeMulti() {
                         questionMulti={questionThreeMulti}
                         setQuestionMulti={setQuestionThreeMulti}
                         optionMulti={optionThreeMulti}
-                        optionMultiNumberId={optionThreeMultiNumberId}
-                        question={questionThreeMulti.questionText}
-                        iconDescription={questionThreeMulti.iconDescription}
-                        imageDescription={questionThreeMulti.imageDescription}
-                        description={questionThreeMulti.description}
-                        questionNumber={questionThreeMulti.questionNumber}
-                        elementId={questionThreeMulti.id}
+                        setOptionMulti={setOptionThreeMulti}
                         answerDescriptionDisplay={answerDescriptionDisplay}
                         setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
                         descriptionDisplay={descriptionDisplay}
@@ -214,4 +129,4 @@ function PageThreeMulti() {
     )
 }
 
-export default PageThreeMulti
+export default PageThreeMulti;

@@ -10,9 +10,8 @@ import { useOutletContext } from 'react-router-dom'
 import { DataContext } from '../../Components/DataContext'
 
 function PageMulti() {
-    
-    const [optionMulti, setOptionMulti] = useState([]) // mapear todas as opções da página multi    
-    const [optionMultiNumberId, setOptionMultiNumberId] = useState([]) // capturar o número e a ID da opção de múltipla escolha atual do componente MultiMain
+       
+    // const [optionMultiNumberId, setOptionMultiNumberId] = useState([]) // capturar o número e a ID da opção de múltipla escolha atual do componente MultiMain
     const [optNum1, setOptNum1] = useState('')
     const [optNum2, setOptNum2] = useState('')
     const [optNum3, setOptNum3] = useState('')
@@ -22,32 +21,17 @@ function PageMulti() {
     const [descriptionDisplay, setDescriptionDisplay] = useState(styles.invisibleDescription)
 
     // pegando as variáveis através do 'useContext' do componente 'DataContext'
-    const { listMultiQuestionsContext, listMultiQuestionsContextLength, listMultiOptionsContext, loading, setLoading } = useContext(DataContext)
+    const { loading } = useContext(DataContext)
 
     // pegando a variável booleana para habilitar ou desabilitar tudo quando tiver conectado ou não com a api usando 'useOutletContext()' da página base e o número random da questão anterior que foi respondida
     const { activePageFormsQuestionsOptions, setActivePageFormsQuestionsOptions, setActivePageMain, setActivePageMulti, setActivePageThreeMulti, 
-        setActivePageDemo, loginValidate, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, questionFilter, activeSearchTools, setActiveSearchTools  } = useOutletContext()
+        setActivePageDemo, loginValidate, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, whatNextQuestion, whatNextOption } = useOutletContext()
 
-    function whatNextQuestionMulti() { // qual a próxima questão, se é pela pesquisa no Menu ou pelo sistema randômico
-        let question
-
-        if (activeSearchTools) {
-            question = questionFilter // pesquisa no Menu
-
-        }  else {
-            question = listMultiQuestionsContext[Math.floor(Math.random() * listMultiQuestionsContextLength)] // sistema randômico
-
-        }
-
-        return question
-
-    }
-
-    const [questionMulti, setQuestionMulti] = useState(whatNextQuestionMulti()) // mostrar uma questão ao entrar na página Multi
+    const [questionMulti, setQuestionMulti] = useState(whatNextQuestion)
+    const [optionMulti, setOptionMulti] = useState(whatNextOption)
 
     useEffect(() => {
-        // tornar a página ativa ao entrar na rota dela e desativa as demais
-        setActivePageMulti(true)
+        setActivePageMulti(true) // tornar a página ativa ao entrar na rota dela e desativa as demais
 
         setActivePageDemo(false)
         setActivePageMain(false)
@@ -83,70 +67,6 @@ function PageMulti() {
 
     }, [])
 
-    useEffect(() => { // mapeando todas as opções para procurar a opção que possue o mesmo número da questão e mostra-la na tela junto com a questão        
-        // para garantir que todos os atributos sejam capturados antes de mostrar na tela e sejam 'opções' para a questão
-
-        if (!listMultiQuestionsContext || !listMultiOptionsContext || !questionMulti) return     
-
-        function questionMultiOptionMatch() { // função que procura uma questão com sua opção correspondente, evitando aparcer uma questão que não tenha opção
-            let matchedQuestion = null
-            let matchedOption = null
-
-            setLoading(true) // habilita o componente 'Loader'
-
-            // tenta corresponder diretamente com a questão atual
-            matchedOption = listMultiOptionsContext
-                            .filter(options => options.optionNumber !== '')
-                            .find(option => { // retorna uma opção que tenha uma questão correspondente
-
-                return ((option.optionNumber === questionMulti.questionNumber))
-
-            })
-     
-            // Se não encontrou, tenta corresponder via lista de questões
-            if (!matchedOption) { // se a opção não tiver questão correspondente, procura uma nova questão e opção correspondentes
-                listMultiOptionsContext
-                    .filter(options => options.optionNumber !== '')
-                    .forEach(option => {
-                        matchedQuestion = listMultiQuestionsContext
-                            .filter(questions => questions.questionNumber !== '')
-                            .find(question => { // retorna uma questão que tenha uma opção correspondente
-
-                            return ((question.questionNumber === option.optionNumber))
-
-                    })
-
-                    if (matchedQuestion) { // se a questão tiver uma opção correspondente, captura a opção
-                        matchedOption = option // armazena a opção correspondente
-                        setQuestionMulti(matchedQuestion) // atualizando a questão
-                        setLoading(false) // desabilita o componente 'Loader'
-                        
-                    }
-                })
-
-            } else if (matchedOption) { // se tiver opção, não precisa mudar a questão
-                // atualizando a opção correspondente
-                setOptionMulti([matchedOption.optionA, matchedOption.optionB, matchedOption.optionC, matchedOption.optionD, matchedOption.optionE]) // atualizando a opção
-                setOptionMultiNumberId([matchedOption.optionNumber, matchedOption.id]) // capturar o número e o id da opção atual
-                setLoading(false) // desabilita o componente 'Loader'
-
-            } else {
-                console.error('No option with a corresponding question was found. Create a new question or option using the same number to ensure proper mapping.')
-
-            }
-
-        }
-        
-        // chamando a função que busca uma questão e a opção correspondentes, com base na 'questionMulti' da página Multi
-        questionMultiOptionMatch()
-
-    }, [listMultiQuestionsContext, listMultiQuestionsContextLength, listMultiOptionsContext, questionMulti, setQuestionMulti, setOptionMulti, setOptionMultiNumberId, setLoading])
-
-    useEffect(() => {
-        setActiveSearchTools(false) // desativa a questão capturada pela pesquisa no menu, logo após renderizar a página, uma vez que foi utilizada
-
-    }, [setActiveSearchTools]) 
-
     return(
         <div>
             <div
@@ -177,12 +97,7 @@ function PageMulti() {
                         questionMulti={questionMulti}
                         setQuestionMulti={setQuestionMulti}
                         optionMulti={optionMulti}
-                        optionMultiNumberId={optionMultiNumberId}
-                        question={questionMulti.questionText}
-                        iconDescription={questionMulti.iconDescription}
-                        description={questionMulti.description}
-                        questionNumber={questionMulti.questionNumber}
-                        elementId={questionMulti.id}
+                        setOptionMulti={setOptionMulti}
                         answerDescriptionDisplay={answerDescriptionDisplay}
                         setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
                         descriptionDisplay={descriptionDisplay}
@@ -211,4 +126,4 @@ function PageMulti() {
     )
 }
 
-export default PageMulti
+export default PageMulti;

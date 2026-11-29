@@ -1,8 +1,7 @@
 import styles from './PageBase.module.css'
 import NavigateDefault from '../../Components/NavigateDefault'
 import zeroImage from '../../imgs/zero-question.png'
-import { DataContext } from '../../Components/DataContext'
-import { useCallback, useContext, useState } from 'react'
+import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { BiSolidVolumeFull, BiSolidVolumeMute } from "react-icons/bi"
 
@@ -34,12 +33,20 @@ function PageBase() {
 
     const [activePauseTimer, setActivePauseTimer] = useState(false) // ativa o pause do Timer
 
-    const [questionFilter, setQuestionFilter] = useState('') // filtrar o número buscado na ModalSearchTools
+    // filtrar o número buscado na ModalSearchTools
+    const [questionFilter, setQuestionFilter] = useState('') 
+    const [optionFilter, setOptionFilter] = useState('')
+
     const [activeSearchTools, setActiveSearchTools] = useState(false) // ativado quando estiver buscando um número pela ModalSearchTools
 
     const [activeTimerTools, setActiveTimerTools] = useState(true) // ativa o cronômetro
 
-    const { listUnicQuestionsContextLength, listMultiQuestionsContextLength, listThreeMultiQuestionsContextLength } = useContext(DataContext)
+    const [listRemoveNumbersQuestions, setListRemoveNumbersQuestions] = useState([])
+    const [newListNumbersQuestions, setNewListNumbersQuestions] = useState([])
+    const [indiceRandomList, setIndiceRandomList] = useState([])
+    const [whatNextQuestion, setWhatNextQuestion] = useState('')
+    const [whatNextOption, setWhatNextOption] = useState('')
+    const [optionNumberId, setOptionNumberId] = useState([])
 
     const dataResults = { // resultados estatísticos
         numCorrectOption, 
@@ -155,40 +162,6 @@ function PageBase() {
 
     }
 
-    const numberRandomPath = useCallback(() => {
-        let listNumbers
-        let able
-
-        if (listUnicQuestionsContextLength > 0 && listMultiQuestionsContextLength > 0 && listThreeMultiQuestionsContextLength > 0) {
-            able = (Math.floor(Math.random() * 4) + 1)
-
-        } else if (listUnicQuestionsContextLength > 0 && listMultiQuestionsContextLength > 0 && listThreeMultiQuestionsContextLength === 0) {
-            listNumbers = [1, 2, 3]
-            able = listNumbers[Math.floor(Math.random() * listNumbers.length)]
-
-        } else if (listUnicQuestionsContextLength > 0 && listMultiQuestionsContextLength === 0 && listThreeMultiQuestionsContextLength > 0) {
-            listNumbers = [1, 2, 4]
-            able = listNumbers[Math.floor(Math.random() * listNumbers.length)]
-
-        } else if (listUnicQuestionsContextLength === 0 && listMultiQuestionsContextLength > 0 && listThreeMultiQuestionsContextLength > 0) {
-            listNumbers = [3, 4]
-            able = listNumbers[Math.floor(Math.random() * listNumbers.length)]
-
-        } else if (listUnicQuestionsContextLength > 0 && listMultiQuestionsContextLength === 0 && listThreeMultiQuestionsContextLength === 0) {
-            able = (Math.floor(Math.random() * 2) + 1)
-
-        } else if (listUnicQuestionsContextLength === 0 && listMultiQuestionsContextLength > 0 && listThreeMultiQuestionsContextLength === 0) {
-            able = 3
-
-        } else if (listUnicQuestionsContextLength === 0 && listMultiQuestionsContextLength === 0 && listThreeMultiQuestionsContextLength > 0) {
-            able = 4
-
-        } 
-
-        return able
-
-    }, [listUnicQuestionsContextLength, listMultiQuestionsContextLength, listThreeMultiQuestionsContextLength])
-
     return(   
         <div className={styles.pageBaseOutlet}>
             {/* <DataProvider> */}
@@ -203,9 +176,11 @@ function PageBase() {
                         activePageInfo, setActivePageInfo, activePageQuizBuilder, setActivePageQuizBuilder, activeModalEditMenu, setActiveModalEditMenu,
                         listImagesQuestions, setListImagesQuestions, listIconsDescriptions, setListIconsDescriptions,
                         listImagesDescriptions, setListImagesDescriptions, questionAnswerButtonNextMain, setQuestionAnswerButtonNextMain, 
-                        questionAnswerButtonNextMultiAndThreeMulti, setQuestionAnswerButtonNextMultiAndThreeMulti, checkAnswers, numberRandomPath,
-                        activePauseTimer, setActivePauseTimer, zeroImage, questionFilter, setQuestionFilter, activeSearchTools, setActiveSearchTools,
-                        activeTimerTools, setActiveTimerTools
+                        questionAnswerButtonNextMultiAndThreeMulti, setQuestionAnswerButtonNextMultiAndThreeMulti, checkAnswers,
+                        activePauseTimer, setActivePauseTimer, zeroImage, questionFilter, setQuestionFilter, optionFilter, setOptionFilter, 
+                        activeSearchTools, setActiveSearchTools, activeTimerTools, setActiveTimerTools, listRemoveNumbersQuestions, setListRemoveNumbersQuestions, 
+                        newListNumbersQuestions, setNewListNumbersQuestions, indiceRandomList, setIndiceRandomList,
+                        whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, optionNumberId, setOptionNumberId
                     }}
                 />                
 

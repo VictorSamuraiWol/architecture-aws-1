@@ -8,7 +8,7 @@ import { TiDeleteOutline } from "react-icons/ti"
 Modal.setAppElement('#root')
 
 function ModalDescription({ questionMain, questionMulti, iconsDescriptions, iconDescription, imagesDescriptions, description }) {
-    
+  
   const [modalIsOpen, setModalIsOpen] = useState(false)
 
   function openModal() {

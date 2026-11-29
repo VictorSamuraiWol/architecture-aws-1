@@ -214,8 +214,11 @@ function FormsNewQuestionsOptions() {
 
             label.style.color = "" // para restaurar a cor inicial das labels antes de verificar os campos
 
-            // marcar em vermelho todos os campos obrigatórios vazios, exceto o não obrigatório
-            if (textAreaInput.value === "" && label.innerText !== "Option E:") {
+            // marcar em vermelho todos os campos obrigatórios vazios, exceto o não obrigatório (forms 2 e 4)
+            if ((formY === 'form2' || formY === 'form4') && textAreaInput.value === "" && label.innerText !== "E:") {
+                label.style.color = colorIncorrect // passando a cor incorreta
+
+            } else if ((formY === 'form6') && textAreaInput.value === "") {
                 label.style.color = colorIncorrect // passando a cor incorreta
 
             }
@@ -318,7 +321,8 @@ function FormsNewQuestionsOptions() {
                         description: newDescriptionMain,
                         imageDescription: newImageDescriptionMain, // não obrigatório
                         questionNumber: newQuestionNumberMain, // o número da questão vai ser o mesmo número colocado no número da opção (newOptionNumberMain)
-                        id: uniqueId
+                        id: uniqueId,
+                        tags: ["main"]
                     }
     
                     dataMainOption = {
@@ -416,7 +420,8 @@ function FormsNewQuestionsOptions() {
                         description: newDescriptionMulti,
                         imageDescription: newImageDescriptionMulti, // não obrigatório
                         questionNumber: newQuestionNumberMulti, // o número da questão vai ser o mesmo número colocado no número da opção (newOptionNumberMulti)
-                        id: uniqueId
+                        id: uniqueId,
+                        tags: ["multi"]
                     }
     
                     dataMultiOption = {
@@ -515,7 +520,8 @@ function FormsNewQuestionsOptions() {
                         description: newDescriptionThreeMulti,
                         imageDescription: newImageDescriptionThreeMulti, // não obrigatório
                         questionNumber: newQuestionNumberThreeMulti, // o número da questão vai ser o mesmo número colocado no número da opção (newOptionNumberMulti)
-                        id: uniqueId
+                        id: uniqueId,
+                        tags: ["threeMulti"]
                     }
     
                     dataThreeMultiOption = {
@@ -632,17 +638,18 @@ function FormsNewQuestionsOptions() {
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            MainQuestions:
+                            MainQuestions
                         </h1>
 
                     </div>
 
                     <FieldsQuestionsOptions
-                        nameText1="Question:*"
+                        type='mainQuestion'
+                        nameText1="Question: *"
                         nameText2="Image Question:"
-                        nameText3="Answer:*"
-                        nameText4="Icon Description:"
-                        nameText5="Description:*"
+                        nameText3="Answer: *"
+                        nameText4="Description: *"
+                        nameText5="Icon Description:"
                         nameText6="Image Description:"
                         setNewQuestionTextMain={setNewQuestionTextMain}
                         setNewImageQuestionMain={setNewImageQuestionMain}
@@ -650,7 +657,6 @@ function FormsNewQuestionsOptions() {
                         setNewIconDescriptionMain={setNewIconDescriptionMain}
                         setNewDescriptionMain={setNewDescriptionMain}
                         setNewImageDescriptionMain={setNewImageDescriptionMain}
-                        setNewQuestionNumberMain={setNewQuestionNumberMain}
                         readyToSendForm1={readyToSendForm1}
                         setReadyToSendForm1={setReadyToSendForm1}
                     />
@@ -660,23 +666,24 @@ function FormsNewQuestionsOptions() {
                 {/* Form 2 (Options) */}
                 <form
                     onSubmit={onSaveMainQuestionsOptions}
-                    className={styles.formQuestion}
+                    className={styles.formOption}
                     id='form2'
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            MainOptions:
+                            MainOptions
                         </h1>
 
                     </div>
 
-                    <FieldsQuestionsOptions 
-                        nameText1="Option A:*" 
-                        nameText2="Option B:*" 
-                        nameText3="Option C:*" 
-                        nameText4="Option D:*"                
-                        nameText5="Option E:" 
-                        nameText6="Number:*"
+                    <FieldsQuestionsOptions
+                        type='mainOption'
+                        nameText1="A:" 
+                        nameText2="B:" 
+                        nameText3="C:" 
+                        nameText4="D:"                
+                        nameText5="E:" 
+                        nameText6="Number: *"
                         setNewOptionAMain={setNewOptionAMain}    
                         setNewOptionBMain={setNewOptionBMain}     
                         setNewOptionCMain={setNewOptionCMain}    
@@ -708,18 +715,19 @@ function FormsNewQuestionsOptions() {
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            MultiQuestions:
+                            MultiQuestions
                         </h1>
 
                     </div>
 
                     <FieldsQuestionsOptions
-                        nameText1="Question:*"
+                        type='multiQuestion'
+                        nameText1="Question: *"
                         nameText2="Image Question:"
-                        nameText3="Answer1:*"
-                        nameText4="Answer2:*"
-                        nameText5="Icon Description:"
-                        nameText6="Description:*"
+                        nameText3="Answer1: *"
+                        nameText4="Answer2: *"
+                        nameText5="Description: *"
+                        nameText6="Icon Description:"
                         nameText7="Image Description:"
                         setNewQuestionTextMulti={setNewQuestionTextMulti}
                         setNewImageQuestionMulti={setNewImageQuestionMulti}
@@ -742,18 +750,19 @@ function FormsNewQuestionsOptions() {
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            MultiOptions:
+                            MultiOptions
                         </h1>
 
                     </div>
 
-                    <FieldsQuestionsOptions 
-                        nameText1="Option A:*" 
-                        nameText2="Option B:*" 
-                        nameText3="Option C:*" 
-                        nameText4="Option D:*"                
-                        nameText5="Option E:" 
-                        nameText6="Number:*"
+                    <FieldsQuestionsOptions
+                        type='multiOption'
+                        nameText1="A:" 
+                        nameText2="B:" 
+                        nameText3="C:" 
+                        nameText4="D:"                
+                        nameText5="E:" 
+                        nameText6="Number: *"
                         setNewOptionAMulti={setNewOptionAMulti}
                         setNewOptionBMulti={setNewOptionBMulti}
                         setNewOptionCMulti={setNewOptionCMulti}
@@ -783,19 +792,20 @@ function FormsNewQuestionsOptions() {
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            ThreeMultiQuestions:
+                            ThreeMultiQuestions
                         </h1>
 
                     </div>
 
                     <FieldsQuestionsOptions
-                        nameText1="Question:*"
+                        type='threeMultiQuestion'
+                        nameText1="Question: *"
                         nameText2="Image Question:"
-                        nameText3="Answer1:*"
-                        nameText4="Answer2:*"
-                        nameText5="Answer3:*"
-                        nameText6="Icon Description:"
-                        nameText7="Description:*"
+                        nameText3="Answer1: *"
+                        nameText4="Answer2: *"
+                        nameText5="Answer3: *"
+                        nameText6="Description: *"
+                        nameText7="Icon Description:"
                         nameText8="Image Description:"
                         setNewQuestionTextThreeMulti={setNewQuestionTextThreeMulti}
                         setNewImageQuestionThreeMulti={setNewImageQuestionThreeMulti}
@@ -819,19 +829,20 @@ function FormsNewQuestionsOptions() {
                 >
                     <div className={styles.containerTitleForm}>
                         <h1 className={styles.titleForm}>
-                            ThreeMultiOptions:
+                            ThreeMultiOptions
                         </h1>
 
                     </div>
 
-                    <FieldsQuestionsOptions 
-                        nameText1="Option A:*" 
-                        nameText2="Option B:*" 
-                        nameText3="Option C:*" 
-                        nameText4="Option D:*"                
-                        nameText5="Option E:*"
-                        nameText6="Option F:*" 
-                        nameText7="Number:*"
+                    <FieldsQuestionsOptions
+                        type='threeMultiOption'
+                        nameText1="A:" 
+                        nameText2="B:" 
+                        nameText3="C:" 
+                        nameText4="D:"                
+                        nameText5="E:"
+                        nameText6="F:" 
+                        nameText7="Number: *"
                         setNewOptionAThreeMulti={setNewOptionAThreeMulti}
                         setNewOptionBThreeMulti={setNewOptionBThreeMulti}
                         setNewOptionCThreeMulti={setNewOptionCThreeMulti}

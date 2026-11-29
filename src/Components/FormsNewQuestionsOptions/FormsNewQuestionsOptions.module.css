@@ -3,6 +3,8 @@
     display: flex;
     flex-direction: column;
     background-size: contain;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .containerLabelsInputsRadios {
@@ -12,7 +14,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    background-color: var(--color-first);
+    background-color: var(--color-second);
     padding: 4px 8px;
     border-radius: 4px;
 }
@@ -24,7 +26,7 @@
 }
 
 .labelRadioForm {
-    color: var(--color-fourth);
+    color: var(--color-first);
 }
 
 .inputRadioForm {
@@ -33,7 +35,7 @@
     width: 16px;
     height: 16px;
     background-color: transparent;
-    border: 1px solid var(--color-fourth);
+    border: 1px solid var(--color-first);
     border-radius: 50%;
     transition: color 0.3s ease-in-out, background 0.3s ease-in-out, border 0.3s ease-in-out, text-shadow 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     margin: 0;
@@ -45,7 +47,7 @@
   content: "";
   width: 8px;
   height: 8px;
-  background-color: var(--color-fourth);
+  background-color: var(--color-first);
   border-radius: 50%;
   top: 50%;
   left: 50%;
@@ -63,13 +65,17 @@
 .forms {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 32px;
-    height: 900px;
+    align-items: start;
+    gap: 42px;
+    width: 100%;
     font-size: 1rem; 
     color: var(--color-fourth);
-    background-image: url(../../imgs/bg-forms.png);
+    padding-top: 24px;
+    background-image: url(../../imgs/form-background.png);
     background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid var(--color-third);
+    box-sizing: border-box;
 }
 
 .formQuestion {
@@ -77,9 +83,9 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 8px;
-    width: 28%;
-    padding: 0 12px;
+    gap: 16px;
+    width: 45%;
+    padding: 16px;
 }
 
 .formOption {
@@ -87,8 +93,9 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    width: 28%;
-    padding: 0 12px;
+    gap: 16px;
+    width: 45%;
+    padding: 16px;
 }
 
 .containerTitleForm {
@@ -138,21 +145,21 @@
 
 @media (max-width: 1920px) {
     .formQuestion, .formOption {
-        width: 25%;
+        /* width: 25%; */
     }
 
 }
 
 @media (max-width: 1660px) {
     .formQuestion, .formOption {
-        width: 34%;
+        /* width: 34%; */
     }
 
 }
 
 @media (max-width: 1440px) {
     .formQuestion, .formOption {
-        width: 40%;
+        /* width: 40%; */
     }
 
 }
@@ -178,11 +185,11 @@
 
     .formQuestion {
         gap: 6px;
-        width: 45%;
+        /* width: 45%; */
     }
 
     .formOption {
-        width: 45%;
+        /* width: 45%; */
     }
 
     .titleForm {
@@ -208,11 +215,11 @@
 
     .formQuestion {
         gap: 4px;
-        width: 40%;
+        /* width: 40%; */
     }
 
     .formOption {
-        width: 40%;
+        /* width: 40%; */
     }
 
     .titleForm {

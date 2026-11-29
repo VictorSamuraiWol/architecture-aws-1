@@ -16,38 +16,22 @@ function PageMain() {
     const [optNum3, setOptNum3] = useState('')
     const [optNum4, setOptNum4] = useState('')
     const [optNum5, setOptNum5] = useState('')
-    const [optionMain, setOptionMain] = useState([]) // mapear todas as opções presente na página main
-    const [optionMainNumberId, setOptionMainNumberId] = useState([]) // capturar o número e a ID da opção atual do componente Main
+    // const [optionMainNumberId, setOptionMainNumberId] = useState([]) // capturar o número e a ID da opção atual do componente Main
     const [answerDescriptionDisplay, setAnswerDescriptionDisplay] = useState(styles.invisibleAnswerDescription)
     const [descriptionDisplay, setDescriptionDisplay] = useState(styles.invisibleDescription)
     
     // pegando as variáveis através do 'useContext' do componente 'DataContext'
-    const { listUnicQuestionsContext, listUnicQuestionsContextLength, listUnicOptionsContext, loading, setLoading } = useContext(DataContext)
-
+    const { loading } = useContext(DataContext)
+    
     // pegando a variável booleana para habilitar ou desabilitar tudo quando tiver conectado ou não com a api usando 'useOutletContext()' da página base e o número random da questão anterior que foi respondida
-    const { loginValidate, activePageFormsQuestionsOptions, setActivePageFormsQuestionsOptions, setActivePageDemo, activePageMain, setActivePageMain, setActivePageMulti, setActivePageThreeMulti, 
-        setActivePageInfo, activeModalEditMenu, setActiveModalEditMenu, setActivePageQuizBuilder, setActivePauseTimer, questionFilter, activeSearchTools, setActiveSearchTools } = useOutletContext()
-
-    function whatNextQuestionMain() { // qual a próxima questão, se é pela pesquisa no Menu ou pelo sistema randômico
-        let question
-
-        if (activeSearchTools) {
-            question = questionFilter // pesquisa no Menu
-
-        }  else {
-            question = listUnicQuestionsContext[Math.floor(Math.random() * listUnicQuestionsContextLength)] // sistema randômico
-
-        }
-
-        return question
-
-    }
-
-    const [questionMain, setQuestionMain] = useState(whatNextQuestionMain()) // mostrar uma questão ao entrar na página Main
-
+    const { loginValidate, activePageFormsQuestionsOptions, setActivePageFormsQuestionsOptions, setActivePageDemo, activePageMain, setActivePageMain, setActivePageMulti, 
+        setActivePageThreeMulti, setActivePageInfo, setActivePageQuizBuilder, setActivePauseTimer, whatNextQuestion, whatNextOption } = useOutletContext()
+    
+    const [questionMain, setQuestionMain] = useState(whatNextQuestion)
+    const [optionMain, setOptionMain] = useState(whatNextOption)
+    
     useEffect(() => {
-        // tornar a página ativa ao entrar na rota dela e desativa as demais
-        setActivePageMain(true)
+        setActivePageMain(true) // tornar a página ativa ao entrar na rota dela e desativa as demais
              
         setActivePageDemo(false)
         setActivePageMulti(false)
@@ -84,82 +68,6 @@ function PageMain() {
 
     }, [])
 
-    useEffect(() => { // mapeando todas as opções para procurar a opção que possue o mesmo número da questão e mostra-la na tela junto com a questão        
-        // para garantir que todos os atributos sejam capturados antes de mostrar na tela e sejam 'opções' para a questão           
-        if (!listUnicQuestionsContext || !listUnicOptionsContext || !questionMain) return
-
-        function questionOptionMatch() { // função que procura uma questão com sua opção correspondente, evitando aparcer uma questão que não tenha opção
-            let matchedQuestion = null
-            let matchedOption = null
-
-            setLoading(true) // habilita o componente 'Loader'
-
-            // busca uma opção que corresponde diretamente com a questão atual
-            matchedOption = listUnicOptionsContext
-                .filter(options => options.optionNumber !== '')
-                .find(option => { // retorna uma opção que tenha uma questão correspondente e que não seja igual a anterior
-                        
-                return (option.optionNumber === questionMain.questionNumber)
-
-            })
-
-            // Se não encontrou, tenta corresponder via lista de questões
-            if (!matchedOption) { // se a opção não tiver questão correspondente, procura uma nova questão e opção correspondentes
-                listUnicOptionsContext
-                .filter(options => options.optionNumber !== '')
-                .forEach(option => {
-                    matchedQuestion = listUnicQuestionsContext
-                        .filter(questions => questions.questionNumber !== '')
-                        .find(question => { // retorna uma questão que tenha uma opção correspondente e que não seja igual a anterior
-
-                        return ((question.questionNumber === option.optionNumber))
-
-                    })
-
-                    if (matchedQuestion) { // se a questão tiver uma opção correspondente, captura a opção                      
-                        matchedOption = option // armazena a opção correspondente
-                        setQuestionMain(matchedQuestion) // atualizando a questão                        
-                        setLoading(false) // desabilita o componente 'Loader'
-
-                    } else {
-                        listUnicOptionsContext
-                            .filter(options => options.optionNumber !== '')
-                            .forEach(option => {
-                                matchedQuestion = listUnicQuestionsContext
-                                    .filter(questions => questions.questionNumber !== '')
-                                    .find(question => { // retorna uma questão que tenha uma opção correspondente e que não seja igual a anterior
-
-                                    return (question.questionNumber === option.optionNumber)
-
-                            })})
-                        
-                    }
-
-                })
-      
-            } else if (matchedOption) { // se tiver opção, não precisa mudar a questão
-                // atualizando a opção correspondente
-                setOptionMain([matchedOption.optionA, matchedOption.optionB, matchedOption.optionC, matchedOption.optionD, matchedOption.optionE]) // atualizando a opção
-                setOptionMainNumberId([matchedOption.optionNumber, matchedOption.id]) // capturar o número e o id da opção atual
-                matchedQuestion = questionMain // matchedQuestion recebe o valor 'questionMain'                
-                setLoading(false) // desabilita o componente 'Loader'
-
-            } else {
-                console.error('No option with a corresponding question was found. Create a new question or option using the same number to ensure proper mapping.')
-
-            }
-
-        }
-
-        questionOptionMatch() // chamando a função que busca uma questão e a opção correspondentes, com base na 'questionMain' da página Main
-
-    }, [listUnicQuestionsContext, listUnicQuestionsContextLength, listUnicOptionsContext, questionMain, setQuestionMain, setOptionMain, setOptionMainNumberId, setLoading, activeModalEditMenu, setActiveModalEditMenu])
-
-    useEffect(() => {
-        setActiveSearchTools(false) // desativa a questão capturada pela pesquisa no menu, logo após renderizar a página, uma vez que foi utilizada
-
-    }, [setActiveSearchTools])
-
     return(
         <div className={styles.pageMainStyles}>
             <div 
@@ -186,13 +94,7 @@ function PageMain() {
                 <>
                     <Header />                    
 
-                    <Main 
-                        question={questionMain.questionText}
-                        answer={questionMain.correctAnswer}
-                        iconDescription={questionMain.iconDescription}
-                        description={questionMain.description}
-                        questionNumber={questionMain.questionNumber}
-                        elementId={questionMain.id}
+                    <Main
                         answerDescriptionDisplay={answerDescriptionDisplay}
                         setAnswerDescriptionDisplay={setAnswerDescriptionDisplay}
                         descriptionDisplay={descriptionDisplay}
@@ -200,7 +102,7 @@ function PageMain() {
                         questionMain={questionMain}
                         setQuestionMain={setQuestionMain}                        
                         optionMain={optionMain}
-                        optionMainNumberId={optionMainNumberId}
+                        setOptionMain={setOptionMain}
                         optNum1={optNum1}
                         optNum2={optNum2}
                         optNum3={optNum3}
@@ -225,4 +127,4 @@ function PageMain() {
 
 }
 
-export default PageMain
+export default PageMain;

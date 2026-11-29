@@ -91,6 +91,7 @@
   line-height: 28px;
   color: var(--color-fourth);
   background-color: var(--color-first);
+  width: 100%;
   padding: 16px;
   border-radius: 16px;
   margin: 0;
@@ -99,6 +100,7 @@
   transition: 0.1s;
   cursor: default;
   overflow: auto;
+  box-sizing: border-box;
 }
 
 .modalDescription::-webkit-scrollbar {

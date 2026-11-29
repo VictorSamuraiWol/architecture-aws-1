@@ -18,8 +18,8 @@ import { isEqual } from 'lodash'
 // certifique-se de vincular o modal ao seu appElement
 Modal.setAppElement('#root')
 
-function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNumberId, questionMulti, setQuestionMulti, 
-  optionMulti, optionMultiNumberId, activeDescriptionIcon, setActiveDescriptionIcon }) {
+function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMain, optionNumberId, questionMulti, setQuestionMulti, 
+  optionMulti, setOptionMulti, activeDescriptionIcon, setActiveDescriptionIcon }) {
 
   // questionMain
   const [questionTextMain, setQuestionTextMain] = useState(questionMain?.questionText)
@@ -100,56 +100,30 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
   const [checkEqualAnswersThreeMulti, setCheckEqualAnswersThreeMulti] = useState(false)
 
   // chamando as funções 'repeatedAlternativesDefault' e 'checkAlternativeAnswerDefault' através do 'useOutletContext' criada na PageBase
-  const { repeatedAlternativesDefault, checkAlternativeAnswerDefault, mute, activePageDemo, activePageMain, activePageMulti, activePageThreeMulti, setActiveModalEditMenu, 
-    checkAnswers } = useOutletContext()
+  const { repeatedAlternativesDefault, checkAlternativeAnswerDefault, mute, activePageDemo, activePageMain, activePageMulti, activePageThreeMulti, 
+    setActiveModalEditMenu, checkAnswers } = useOutletContext()
 
   const { listUnicQuestionsContext, listUnicOptionsContext, listMultiQuestionsContext, listMultiOptionsContext, listThreeMultiQuestionsContext, 
-    listThreeMultiOptionsContext, putApi, setPutApi } = useContext(DataContext)
+    listThreeMultiOptionsContext, getApi, setGetApi, putApi, setPutApi } = useContext(DataContext)
 
   const audioClick = new Audio(soundClick) // armazena o som 'soundClick'
 
   const [modalIsOpen, setModalIsOpen] = useState(false)
 
   useEffect(() => {
-    if (optionMain) {
-      setOptionAMain(optionMain[0])
-      setOptionBMain(optionMain[1])
-      setOptionCMain(optionMain[2])
-      setOptionDMain(optionMain[3])
-      setOptionEMain(optionMain[4])
+    activePageMain && setNewOption([optionAMain, optionBMain, optionCMain, optionDMain, optionEMain])
 
-    } else if (optionMulti && activePageMulti) {
-      setOptionAMulti(optionMulti[0])
-      setOptionBMulti(optionMulti[1])
-      setOptionCMulti(optionMulti[2])
-      setOptionDMulti(optionMulti[3])
-      setOptionEMulti(optionMulti[4])
+    activePageMulti && setNewMultiOption([optionAMulti, optionBMulti, optionCMulti, optionDMulti, optionEMulti])
 
-    } else if (optionMulti && activePageThreeMulti) {
-      setOptionAThreeMulti(optionMulti[0])
-      setOptionBThreeMulti(optionMulti[1])
-      setOptionCThreeMulti(optionMulti[2])
-      setOptionDThreeMulti(optionMulti[3])
-      setOptionEThreeMulti(optionMulti[4])
-      setOptionFThreeMulti(optionMulti[5])
+    activePageThreeMulti && setNewThreeMultiOption([optionAThreeMulti, optionBThreeMulti, optionCThreeMulti, optionDThreeMulti, optionEThreeMulti, optionFThreeMulti])
 
-    }
-
-  }, [optionMain, optionMulti, activePageMulti, activePageThreeMulti])
-
-  useEffect(() => {
-    setNewOption([optionAMain, optionBMain, optionCMain, optionDMain, optionEMain])
-
-    setNewMultiOption([optionAMulti, optionBMulti, optionCMulti, optionDMulti, optionEMulti])
-
-    setNewThreeMultiOption([optionAThreeMulti, optionBThreeMulti, optionCThreeMulti, optionDThreeMulti, optionEThreeMulti, optionFThreeMulti])
-
-  }, [optionAMain, optionBMain, optionCMain, optionDMain, optionEMain, 
+  }, [activePageMain, activePageMulti, activePageThreeMulti, optionAMain, optionBMain, optionCMain, optionDMain, optionEMain, 
       optionAMulti, optionBMulti, optionCMulti, optionDMulti, optionEMulti,
       optionAThreeMulti, optionBThreeMulti, optionCThreeMulti, optionDThreeMulti, optionEThreeMulti, optionFThreeMulti
     ])
 
   function openModal() {
+    setGetApi(!getApi)
     setModalIsOpen(true)
 
     // sempre que abrir a modal reseta os valores
@@ -283,7 +257,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
   }, [activePageMain, activePageMulti, activePageThreeMulti, 
     questionTextMain, correctAnswerMain, descriptionMain, optionAMain, optionBMain, optionCMain, optionDMain, 
     questionTextMulti, correctAnswerMulti1, correctAnswerMulti2, descriptionMulti, optionAMulti, optionBMulti, optionCMulti, optionDMulti,
-    questionTextThreeMulti, correctAnswerThreeMulti1, correctAnswerThreeMulti2, correctAnswerThreeMulti3, descriptionThreeMulti, optionAThreeMulti, optionBThreeMulti, optionCThreeMulti, optionDThreeMulti, optionEThreeMulti, optionFThreeMulti
+    questionTextThreeMulti, correctAnswerThreeMulti1, correctAnswerThreeMulti2, correctAnswerThreeMulti3, descriptionThreeMulti, optionAThreeMulti, 
+    optionBThreeMulti, optionCThreeMulti, optionDThreeMulti, optionEThreeMulti, optionFThreeMulti
     ])
 
   // função que limpa todos os campos do formulário
@@ -405,8 +380,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       description: descriptionMain,
       imageDescription: imageDescriptionMain,
       questionNumber: questionMain.questionNumber, // não será alterado
-      id: questionMain.id // não será alterado  
-
+      id: questionMain.id, // não será alterado
+      tags: ["main"]
     })
     await fetch(`http://localhost:3001/listQuestionsMain/${questionMain.id}`, {
       method: 'PUT',
@@ -438,11 +413,10 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       optionC: optionCMain,
       optionD: optionDMain,
       optionE: optionEMain,
-      optionNumber: optionMainNumberId[0], // não será alterado 
-      id: optionMainNumberId[1] // não será alterado
-
+      optionNumber: optionNumberId[0], // não será alterado 
+      id: optionNumberId[1] // não será alterado
     })
-    await fetch(`http://localhost:3001/listOptionsMain/${optionMainNumberId[1]}`, {
+    await fetch(`http://localhost:3001/listOptionsMain/${optionNumberId[1]}`, {
       method: 'PUT',
       headers: {
         "Content-Type": "application/json"
@@ -453,6 +427,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
     .then((res) => res.json())
     .then((data) => {
       console.log(data)
+
+      data && setOptionMain([data.optionA, data.optionB, data.optionC, data.optionD, data.optionE])
 
     }) 
     .catch((error) => {
@@ -473,8 +449,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       description: descriptionMulti,
       imageDescription: imageDescriptionMulti,
       questionNumber: questionMulti.questionNumber, // não será alterado
-      id: questionMulti.id // não será alterado
-
+      id: questionMulti.id, // não será alterado
+      tags: ["multi"]
     })
     await fetch(`http://localhost:3001/listQuestionsMulti/${questionMulti.id}`, {
       method: 'PUT',
@@ -507,11 +483,10 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       optionC: optionCMulti,
       optionD: optionDMulti,
       optionE: optionEMulti,
-      optionNumber: optionMultiNumberId[0], // não será alterado 
-      id: optionMultiNumberId[1] // não será alterado
-
+      optionNumber: optionNumberId[0], // não será alterado 
+      id: optionNumberId[1] // não será alterado
     })
-    await fetch(`http://localhost:3001/listOptionsMulti/${optionMultiNumberId[1]}`, {
+    await fetch(`http://localhost:3001/listOptionsMulti/${optionNumberId[1]}`, {
       method: 'PUT',
       headers: {
         "Content-Type": "application/json"
@@ -522,6 +497,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
     .then((res) => res.json())
     .then((data) => {
       console.log(data)
+
+      data && setOptionMulti([data.optionA, data.optionB, data.optionC, data.optionD, data.optionE])
       
     }) 
 
@@ -543,8 +520,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       description: descriptionThreeMulti,
       imageDescription: imageDescriptionThreeMulti,
       questionNumber: questionMulti.questionNumber, // não será alterado
-      id: questionMulti.id // não será alterado
-
+      id: questionMulti.id, // não será alterado
+      tags: ["threeMulti"]
     })
     await fetch(`http://localhost:3001/listQuestionsThreeMulti/${questionMulti.id}`, {
       method: 'PUT',
@@ -578,11 +555,10 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       optionD: optionDThreeMulti,
       optionE: optionEThreeMulti,
       optionF: optionFThreeMulti,
-      optionNumber: optionMultiNumberId[0], // não será alterado 
-      id: optionMultiNumberId[1] // não será alterado
-
+      optionNumber: optionNumberId[0], // não será alterado 
+      id: optionNumberId[1] // não será alterado
     })
-    await fetch(`http://localhost:3001/listOptionsThreeMulti/${optionMultiNumberId[1]}`, {
+    await fetch(`http://localhost:3001/listOptionsThreeMulti/${optionNumberId[1]}`, {
       method: 'PUT',
       headers: {
         "Content-Type": "application/json"
@@ -593,6 +569,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
     .then((res) => res.json())
     .then((data) => {
       console.log(data)
+
+      data && setOptionMulti([data.optionA, data.optionB, data.optionC, data.optionD, data.optionE, data.optionF])
       
     }) 
 
@@ -690,8 +668,9 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
   function multiFunctionsPageThreeMulti(event) {
     event.preventDefault()
 
-    if (!questionTextThreeMulti || !correctAnswerThreeMulti1 || !correctAnswerThreeMulti2 || !correctAnswerThreeMulti3 || !descriptionThreeMulti || !questionNumberThreeMulti || !optionAThreeMulti ||
-      !optionBThreeMulti || !optionCThreeMulti || !optionDThreeMulti || !optionEThreeMulti || !optionFThreeMulti) { // se tiver algum campo obrigatório vazio
+    if (!questionTextThreeMulti || !correctAnswerThreeMulti1 || !correctAnswerThreeMulti2 || !correctAnswerThreeMulti3 || !descriptionThreeMulti || 
+      !questionNumberThreeMulti || !optionAThreeMulti || !optionBThreeMulti || !optionCThreeMulti || !optionDThreeMulti || !optionEThreeMulti || 
+      !optionFThreeMulti) { // se tiver algum campo obrigatório vazio
         console.error("One or more fields are empty.")
 
     } else {
@@ -730,8 +709,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
   return (
     <div className={styles.container}>
       <div
-          onClick={openModal}
-          className={styles.iconsTexts}
+        onClick={openModal}
+        className={styles.iconsTexts}
       >
         {activeDescriptionIcon && 
           <DescriptionIconMenuTools 
@@ -751,19 +730,19 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, optionMainNu
       </div>
 
       <Modal
-          isOpen={modalIsOpen}
-          onRequestClose={closeModal}
-          contentLabel="Modal"
-          overlayClassName={styles.modalOverlay}
-          className={styles.modalContent}
+        isOpen={modalIsOpen}
+        onRequestClose={closeModal}
+        contentLabel="Modal"
+        overlayClassName={styles.modalOverlay}
+        className={styles.modalContent}
       >
         <div className={styles.containerTextIcon}>
           <h1 className={styles.textTitle}>EDIT CARD</h1>
 
           {/* imagem delete do react icon */}
           <TiDeleteOutline
-              onClick={() => {closeModal(); mute === false && audioClick.play()}} 
-              className={styles.modalImageDelete} 
+            onClick={() => {closeModal(); mute === false && audioClick.play()}} 
+            className={styles.modalImageDelete} 
           />      
 
         </div>

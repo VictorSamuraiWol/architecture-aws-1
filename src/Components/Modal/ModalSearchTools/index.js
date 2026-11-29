@@ -19,7 +19,8 @@ import { IoMdCloseCircle } from "react-icons/io";
 Modal.setAppElement('#root');
 
 function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, listUnicQuestionsContext, listMultiQuestionsContext, listThreeMultiQuestionsContext,
-  listUnicOptionsContext, listMultiOptionsContext, listThreeMultiOptionsContext, questionMain, setQuestionMain, questionMulti, setQuestionMulti
+  listUnicOptionsContext, listMultiOptionsContext, listThreeMultiOptionsContext, questionMain, setQuestionMain, questionMulti, setQuestionMulti,
+  setAnswerDescriptionDisplay, setDescriptionDisplay
  }) {
 
   const audioClick = new Audio(soundClick) // armazena o som 'soundClick'
@@ -28,11 +29,9 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
 
   const [valueNumber, setValueNumber] = useState('')
 
-  const [allListsQuestions] = useState([...listUnicQuestionsContext, ...listMultiQuestionsContext, ...listThreeMultiQuestionsContext])
+  const [allListsQuestions, setAllListsQuestions] = useState([...listUnicQuestionsContext, ...listMultiQuestionsContext, ...listThreeMultiQuestionsContext])
 
-  const [allListsOptions] = useState([...listUnicOptionsContext, ...listMultiOptionsContext, ...listThreeMultiOptionsContext])
-
-  const [optionFilter, setOptionFilter] = useState('')
+  const [allListsOptions, setAllListsOptions] = useState([...listUnicOptionsContext, ...listMultiOptionsContext, ...listThreeMultiOptionsContext])
 
   const [activeErrorMessageInput, setActiveErrorMessageInput] = useState(false)
 
@@ -40,8 +39,8 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
 
   const { questionDemo, optionDemo } = useContext(DataContext)
 
-  const { mute, setActivateNavigateDefault, setPathNavigate, questionFilter, setQuestionFilter, setActiveSearchTools, activePageDemo, activePageMain, activePageMulti, 
-    activePageThreeMulti } = useOutletContext()
+  const { mute, setActivateNavigateDefault, setPathNavigate, questionFilter, setQuestionFilter, optionFilter, setOptionFilter, setActiveSearchTools, activePageDemo, 
+    activePageMain, activePageMulti, activePageThreeMulti, setOptionNumberId } = useOutletContext()
 
   function openModal() {
     setModalIsOpen(true)
@@ -49,6 +48,9 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
     setQuestionFilter('')
     setOptionFilter('')
     setActiveErrorMessageInput(false)
+
+    setAllListsQuestions([...listUnicQuestionsContext, ...listMultiQuestionsContext, ...listThreeMultiQuestionsContext])
+    setAllListsOptions([...listUnicOptionsContext, ...listMultiOptionsContext, ...listThreeMultiOptionsContext])
 
   }
 
@@ -139,18 +141,30 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
         setPathNavigate('/page-main')
         activePageMain && setQuestionMain(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
+        setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+        // torna invisível a resposta e a descrição ao trocar de questão
+        setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
+        setDescriptionDisplay(styles.invisibleDescription)
 
       } else if (tagFilter === 'multi') {
         setActivateNavigateDefault(true)
         setPathNavigate('/page-multi')
         activePageMulti && setQuestionMulti(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
+        setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+        // torna invisível a resposta e a descrição ao trocar de questão
+        setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
+        setDescriptionDisplay(styles.invisibleDescription)
 
       } else if (tagFilter === 'threeMulti') {
         setActivateNavigateDefault(true)
         setPathNavigate('/page-three-multi')
         activePageThreeMulti && setQuestionMulti(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
+        setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+        // torna invisível a resposta e a descrição ao trocar de questão
+        setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
+        setDescriptionDisplay(styles.invisibleDescription)
 
       }
 
@@ -196,6 +210,7 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
             onClick={() => {closeModal(); mute === false && audioClick.play()}} 
             className={styles.modalImageDelete} 
           />
+
         </div>
 
         <div className={styles.containerTextDigitNumber}>
@@ -211,6 +226,7 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
               onChange={(e) => onChangeNumber(e)}
               className={styles.styleInput}
             />
+
           </div>
 
           <span className={activeErrorMessageInput ? 

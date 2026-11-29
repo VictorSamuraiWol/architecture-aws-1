@@ -66,7 +66,7 @@ function ButtonAnswer({
         const correctSound = new Audio(correctAudio)
 
         // passar somente os valores que não forem vazios de todas as opções para a const 'convertObjArray' antes da validação
-        const convertObjArray = optionMain && [optionMain[optNum1], optionMain[optNum2], optionMain[optNum3], optionMain[optNum4], optionMain[optNum5]].filter(option => option !== '')
+        const convertObjArray = optionMain && [optionMain[optNum1], optionMain[optNum2], optionMain[optNum3], optionMain[optNum4], optionMain[optNum5]].filter(option => option)
         const captureOptionsNextInput = document.querySelectorAll('.optionNext input') // captura todas os campos input
 
         const checkedParagraph = [...captureOptionsNextInput] // captura somente a alternativa marcada
