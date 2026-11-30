@@ -56,14 +56,14 @@ function ModalDescription({ questionMain, questionMulti, iconsDescriptions, icon
 
         <div className={styles.modalDescription}>
           {/* só irá aparecer a imagem na descrição se ela estiver na lista de imagens salvas */}
-          {iconsDescriptions[iconDescription] !== undefined ? 
+          {(iconsDescriptions[iconDescription] !== undefined && questionMain?.iconDescription !== 'none') && (iconsDescriptions[iconDescription] !== undefined && questionMulti?.iconDescription !== 'none') ? 
             <img 
               className={styles.iconDescriptionStyle} 
               src={iconsDescriptions[iconDescription]} 
               alt='img'
             /> 
             :
-            iconDescription && iconsDescriptions[iconDescription] === undefined ? // se tiver algo digitado no atributo iconDescription, mas não encontra a imagem correspondente 
+            iconDescription && iconsDescriptions[iconDescription] === undefined && (questionMain?.iconDescription !== 'none' || questionMulti?.iconDescription !== 'none') ? // se tiver algo digitado no atributo iconDescription, mas não encontra a imagem correspondente 
             <img 
               className={styles.iconDescriptionStyle} 
               src={iconsDescriptions['iconNotFound']} 
@@ -75,7 +75,7 @@ function ModalDescription({ questionMain, questionMulti, iconsDescriptions, icon
           {description}
 
           {/* esta modal só irá aparecer se tiver uma imagem na questão para mostrar */}
-          {(questionMain?.imageDescription || questionMulti?.imageDescription) && 
+          {((questionMain?.imageDescription && questionMain?.imageDescription !== 'none') || (questionMulti?.imageDescription && questionMulti.imageDescription !== 'none')) && 
             <ModalImageDescription 
               questionMain={questionMain} 
               questionMulti={questionMulti}

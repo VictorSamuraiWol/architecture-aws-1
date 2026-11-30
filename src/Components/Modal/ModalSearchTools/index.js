@@ -40,7 +40,7 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
   const { questionDemo, optionDemo } = useContext(DataContext)
 
   const { mute, setActivateNavigateDefault, setPathNavigate, questionFilter, setQuestionFilter, optionFilter, setOptionFilter, setActiveSearchTools, activePageDemo, 
-    activePageMain, activePageMulti, activePageThreeMulti, setOptionNumberId } = useOutletContext()
+    activePageMain, activePageMulti, activePageThreeMulti, setOptionNumberId, listRemoveNumbersQuestions, setListRemoveNumbersQuestions } = useOutletContext()
 
   function openModal() {
     setModalIsOpen(true)
@@ -88,6 +88,8 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
   function numberSearch() {
     let tags = null
     let tagFilter = null
+    let remove = []
+    let listRemoveFilter = null
 
     if (questionFilter && optionFilter) {
       tags = questionFilter.tags
@@ -142,9 +144,14 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
         activePageMain && setQuestionMain(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
         setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+
         // torna invisível a resposta e a descrição ao trocar de questão
         setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
         setDescriptionDisplay(styles.invisibleDescription)
+        
+        remove.push(questionFilter.questionNumber || optionFilter.optionNumber)
+        listRemoveFilter = listRemoveNumbersQuestions.filter(l => l === remove[0])
+        !listRemoveFilter[0] && setListRemoveNumbersQuestions(prev => [...prev, remove[0]]) // só irá adicionar o remove se o número não existir na lista 'listRemoveNumbersQuestions'
 
       } else if (tagFilter === 'multi') {
         setActivateNavigateDefault(true)
@@ -152,9 +159,14 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
         activePageMulti && setQuestionMulti(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
         setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+
         // torna invisível a resposta e a descrição ao trocar de questão
         setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
         setDescriptionDisplay(styles.invisibleDescription)
+
+        remove.push(questionFilter.questionNumber || optionFilter.optionNumber)
+        listRemoveFilter = listRemoveNumbersQuestions.filter(l => l === remove[0])
+        !listRemoveFilter[0] && setListRemoveNumbersQuestions(prev => [...prev, remove[0]]) // só irá adicionar o remove se o número não existir na lista 'listRemoveNumbersQuestions'
 
       } else if (tagFilter === 'threeMulti') {
         setActivateNavigateDefault(true)
@@ -162,9 +174,14 @@ function ModalSearchTools({ activeDescriptionIcon, setActiveDescriptionIcon, lis
         activePageThreeMulti && setQuestionMulti(questionFilter) // se tiver na mesma página atualizar por aqui
         setActiveSearchTools(true)
         setOptionNumberId([optionFilter.optionNumber, optionFilter.id])
+
         // torna invisível a resposta e a descrição ao trocar de questão
         setAnswerDescriptionDisplay(styles.invisibleAnswerDescription)
         setDescriptionDisplay(styles.invisibleDescription)
+
+        remove.push(questionFilter.questionNumber || optionFilter.optionNumber)
+        listRemoveFilter = listRemoveNumbersQuestions.filter(l => l === remove[0])
+        !listRemoveFilter[0] && setListRemoveNumbersQuestions(prev => [...prev, remove[0]]) // só irá adicionar o remove se o número não existir na lista 'listRemoveNumbersQuestions'
 
       }
 

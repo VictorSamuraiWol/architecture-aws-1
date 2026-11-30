@@ -10,13 +10,14 @@ function Question({ question, questionNumber, questionMain, questionMulti, quest
     const { setListImagesQuestions } = useOutletContext()
 
     const [imagesQuestions] = useState({
-    none: imageQuestionNotFound,
+    none: null,
+    imageNotFound: imageQuestionNotFound,
     imageQuestion13: imageQuestion13
 
     })
 
     useEffect(() => {
-        setListImagesQuestions(Object.keys(imagesQuestions)) // captura todos os valores de imagesQuestions
+        setListImagesQuestions(Object.keys(imagesQuestions).filter(o => o !== 'imageNotFound')) // captura todos os valores de imagesQuestions
 
     }, [setListImagesQuestions, imagesQuestions])
 
@@ -28,7 +29,7 @@ function Question({ question, questionNumber, questionMain, questionMulti, quest
                 {`${questionNumber}) ${question}`}
 
                 {/* esta modal só irá aparecer se tiver uma imagem na questão para mostrar */}
-                {(questionMain?.imageQuestion || questionMulti?.imageQuestion || questionThreeMulti?.imageQuestion) && 
+                {((questionMain?.imageQuestion && questionMain?.imageQuestion !== 'none') || (questionMulti?.imageQuestion && questionMulti?.imageQuestion !== 'none')) && 
                     <ModalImageQuestion 
                         questionMain={questionMain} 
                         questionMulti={questionMulti}

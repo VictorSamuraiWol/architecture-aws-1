@@ -1,6 +1,7 @@
 import styles from './AnswerDescription.module.css'
 import ModalDescription from '../Modal/ModalDescription'
 import iconNotFound from '../../imgs/answers-imgs/description/icons/iconNotFound.png'
+import imageNotFound from '../../imgs/imageNotFound.png'
 import apiGateway from '../../imgs/answers-imgs/description/icons/API_Gateway.png'
 import dynamoDB from '../../imgs/answers-imgs/description/icons/DynamoDB.png'
 import ec2 from '../../imgs/answers-imgs/description/icons/EC2.png'
@@ -26,6 +27,7 @@ function AnswerDescription({
 
     // todos os icons das descrições das respostas
     const [iconsDescriptions] = useState({
+        none: none,
         iconNotFound: iconNotFound,
         storageGateway: storageGateway,
         simpleStoragesService: simpleStoragesService,
@@ -41,13 +43,14 @@ function AnswerDescription({
 
     // todos as imagens das descrições das respostas
     const [imagesDescriptions] = useState({
-        none: none, 
+        none: none,
+        imageNotFound: imageNotFound,
         description100: description100
     })
 
     useEffect(() => {
-        setListIconsDescriptions(Object.keys(iconsDescriptions)) // captura todos os valores de iconsDescriptions
-        setListImagesDescriptions(Object.keys(imagesDescriptions)) // captura todos os valores de imagesDescriptions
+        setListIconsDescriptions(Object.keys(iconsDescriptions).filter(o => o !== 'iconNotFound')) // captura todos os valores de iconsDescriptions
+        setListImagesDescriptions(Object.keys(imagesDescriptions).filter(o => o !== 'imageNotFound')) // captura todos os valores de imagesDescriptions
 
     }, [setListIconsDescriptions, iconsDescriptions, setListImagesDescriptions, imagesDescriptions])
 

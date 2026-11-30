@@ -74,9 +74,10 @@ function ModalImageQuestion({ questionMain, questionMulti, imagesQuestions }) {
           :
           <img
             className={styles.imageQuestion}
-            src={imagesQuestions['none']}
+            src={imagesQuestions['imageNotFound']}
             alt='img question' 
           />
+
         }
 
       </Modal>

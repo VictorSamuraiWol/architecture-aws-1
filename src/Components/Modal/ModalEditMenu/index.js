@@ -123,8 +123,8 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMai
     ])
 
   function openModal() {
-    setGetApi(!getApi)
     setModalIsOpen(true)
+    setGetApi(!getApi)
 
     // sempre que abrir a modal reseta os valores
     // questionMain
@@ -788,18 +788,21 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMai
               newValue={imageQuestionMain}
               onChangeModal={(e) => setImageQuestionMain(e.target.value)}
               name="Image Question:"
+              questionMain={questionMain}
             />
 
             <FieldModalEdit
               newValue={iconDescriptionMain}
               onChangeModal={(e) => setIconDescriptionMain(e.target.value)}
               name="Icon Description:"
+              questionMain={questionMain}
             />          
 
             <FieldModalEdit
               newValue={imageDescriptionMain}
               onChangeModal={(e) => setImageDescriptionMain(e.target.value)}
               name="Image Description:"
+              questionMain={questionMain}
             />
 
           </div>
@@ -921,18 +924,21 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMai
               newValue={imageQuestionMulti}
               onChangeModal={(e) => setImageQuestionMulti(e.target.value)}
               name="Image Question:"
+              questionMulti={questionMulti}
             />
 
             <FieldModalEdit
               newValue={iconDescriptionMulti}
               onChangeModal={(e) => setIconDescriptionMulti(e.target.value)}
               name="Icon Description:"
+              questionMulti={questionMulti}
             />
 
             <FieldModalEdit
               newValue={imageDescriptionMulti}
               onChangeModal={(e) => setImageDescriptionMulti(e.target.value)}
               name="Image Description:"
+              questionMulti={questionMulti}
             />
 
           </div>          
@@ -1061,18 +1067,21 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMai
               newValue={imageQuestionThreeMulti}
               onChangeModal={(e) => setImageQuestionThreeMulti(e.target.value)}
               name="Image Question:"
+              questionMulti={questionMulti}
             />
 
             <FieldModalEdit
               newValue={iconDescriptionThreeMulti}
               onChangeModal={(e) => setIconDescriptionThreeMulti(e.target.value)}
               name="Icon Description:"
+              questionMulti={questionMulti}
             />
 
             <FieldModalEdit
               newValue={imageDescriptionThreeMulti}
               onChangeModal={(e) => setImageDescriptionThreeMulti(e.target.value)}
               name="Image Description:"
+              questionMulti={questionMulti}
             />
 
           </div>

@@ -139,9 +139,9 @@ function Main({
     function nextNewQuestion(activePopupDelete, number) {
         let listNumbers = listAllNumbersQuestions
         let listRemove = listRemoveNumbersQuestions
+        let remove = []
         let newList = listNumbers.filter(n => !listRemove.includes(n))
         let indiceRandom = Math.floor(Math.random() * newList.length)
-        let remove = []
         let tags
         let tagFilter
 
