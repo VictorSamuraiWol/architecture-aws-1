@@ -40,6 +40,7 @@
 - [Github Actions](https://github.com/features/actions)
 - [Docker](https://www.docker.com/)
 - [Vercel](https://vercel.com/)
+- [Notion](https://www.notion.com/)
 - [Trello](https://trello.com/pt-BR)
 
 ## <img src="src/imgs/icone-wolverine-sem-fundo.png" width="50" /> AWS and Oracle Certified in Cloud Computing, Front-End Student 

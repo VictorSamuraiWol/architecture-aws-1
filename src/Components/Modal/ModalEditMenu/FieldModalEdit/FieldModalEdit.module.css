@@ -98,6 +98,23 @@
   appearance: none;
   -webkit-appearance: none;
   font-size: 0.9rem;
+  color: var(--color-placeholder);
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  padding: 6px 32px 6px 6px;
+  border: 1px solid var(--color-second);
+  border-radius: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+}
+
+.selectEditSelected {
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 0.9rem;
   color: var(--color-fourth);
   background-color: transparent;
   width: 100%;
@@ -109,6 +126,11 @@
   white-space: nowrap;
   cursor: pointer;
   outline: none;
+}
+
+.optionEditFirst {
+  color: var(--color-placeholder);
+  background-color: var(--color-third);
 }
 
 .optionEdit {

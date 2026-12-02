@@ -69,12 +69,14 @@ function FieldModalEdit({ name, newValue, onChangeModal, required, errorMessageT
             onChange={(e) => {onChangeModal(e); setOpenSelect(false)}}
             onBlur={() => setOpenSelect(false)}
             onMouseDown={() => setOpenSelect(open => !open)}
-            className={styles.selectEdit}
+            className={((newValue && listImagesQuestions.filter(image => image === newValue)[0]) || 
+              (newValue && listIconsDescriptions.filter(image => image === newValue)[0]) ||
+              (newValue && listImagesDescriptions.filter(image => image === newValue)[0])) ? styles.selectEditSelected : styles.selectEdit}
           >                            
             <option
               value={'' || imageUndefined()} // valor vazio '' ou o próprio valor desconhecido que não existe na lista
               disabled
-              className={styles.optionEdit}
+              className={styles.optionEditFirst}
             >
               Select an option
             </option>
