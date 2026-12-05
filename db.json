@@ -23,7 +23,9 @@
       "imageDescription": "",
       "questionNumber": "1",
       "id": "91c1",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "What feature of an Amazon S3 bucket only be suspended and not disabled once it have been enabled?",
@@ -34,18 +36,22 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "ab6c",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
-      "questionText": "Massive volumes of data that can be divided into two categories. The 'hot data' need to be both processed and stored quickly in a parallel and distributed fashion. The 'cold data need to be kept for reference with quick access for reads and updates at a low cost. What AWS services is BEST suited to accelerate the process?",
+      "questionText": "Massive volumes of data that can be divided into two categories. The 'hot data' need to be both processed and stored quickly in a parallel and distributed fashion. The 'cold data' need to be kept for reference with quick access for reads and updates at a low cost. What AWS services is BEST suited to accelerate the process?",
+      "imageQuestion": "",
       "correctAnswer": "Amazon FSx for Lustre.",
       "iconDescription": "fsxForLustre",
       "description": "FSx for Lustre provides the ability to both process the 'hot data' in a parallel and distributed fashion as well as easily store the 'cold data' on Amazon S3.",
-      "questionNumber": "3",
-      "imageQuestion": "",
       "imageDescription": "",
+      "questionNumber": "3",
       "id": "9ee6",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "A company utilizes User Datagram Protocol and needs to support fast regional failover in case an AWS Region goes down. The company wants to continue using its own custom Domain Name System (DNS) service. What AWS service represent the best solution?",
@@ -56,7 +62,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "1f16",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "A company has a web application that runs 24*7 in the production environment. The company runs a clone of the same application in the dev environment for up to 8 hours every day. The company wants to build the MOST cost-optimal solution by deploying these applications using the best-fit pricing options for EC2 instances. What would you recommend?",
@@ -67,7 +75,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "6a3a",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "A market need to support both stateful and stateless client-server communications via the application programming interface (APIs) developed using its platform. You have been hired by the startup to build a solution to fulfill this market need using Amazon API Gateway.",
@@ -78,7 +88,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "016d",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "Amazon SQS is used for migrate several core applications to the cloud to ensure high availability and cost efficiency. The development team expects a peak rate of about 1000 messages per second to be processed via SQS. It is important that the messages are processed in order. Which option can be used to implement this system?",
@@ -89,7 +101,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "891d",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "An EC2 instance 1A is running in AWS Region A. Later, it was created a new Amazon Machine Image (AMI) in Region A from a snapshot. This AMI is then copied into another Region B. It was provisioned an instance 1B in Region B using this new AMI in Region B. What entities exist in Region B?",
@@ -100,7 +114,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "5334",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "A Fleet of EC2 instances realized a specialized task that must deliver high random I/O performance. Each instance in the fleet would have access to a dataset that is replicated across the instances by the application itself. Because of the resilient application architecture, the specialized task would continue to be processed even if any instance goes down, as the underlying application would ensure the replacement instance has access to the required dataset. Which of the following options is the MOST cost-optimal and resource-efficient solution to build this fleet of EC2 instances?",
@@ -111,7 +127,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "1840",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "Multiple microservices running on EC2 instances under an ALB. The team wants ti route traffic to multiple back-end services based on the URL path of the HTTP header. So it wants request for https://www.test.com/orders to go to a specific microservice and request for https://www.test.com/products to go to another microservice. Which of the following features of ALB can be used?",
@@ -122,7 +140,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "491b",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     },
     {
       "questionText": "Um arquiteto de soluções criou a seguinte política e associou a um grupo do AWS IAM contendo vários usuários administrativos. Qual é o efeito dessa política?",
@@ -133,7 +153,9 @@
       "imageQuestion": "imageQuestion13",
       "imageDescription": "",
       "id": "133a",
-      "tags": ["main"]
+      "tags": [
+        "main"
+      ]
     }
   ],
   "listOptionsMain": [
@@ -248,7 +270,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "8eca",
-      "tags": ["multi"]
+      "tags": [
+        "multi"
+      ]
     },
     {
       "questionText": "E-commerce company is documenting the process flow to provision EC2 via the Amazon EC2 API. These instances are to be used for an internal application. Can you indentify the storage volume types that CANNOT be used as boot volumes while creating the instances? Select two.",
@@ -260,7 +284,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "ec16",
-      "tags": ["multi"]
+      "tags": [
+        "multi"
+      ]
     },
     {
       "questionText": "The IT department is conducting a review of the checklist for tasks related to AWS IAM. Which best practices would you recommend? Select two.",
@@ -272,10 +298,12 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "ac63",
-      "tags": ["multi"]
+      "tags": [
+        "multi"
+      ]
     },
     {
-      "questionText": "A company uses DynamoDB as a data store for various kinds of customer data. Some of these use-cases require a high request rate, low predictable latency, and reliability. The company wants to add a caching layer to support high read volumes.Which of the following AWS services would you recommend as a caching layer? Select two.",
+      "questionText": "A company uses DynamoDB as a data store for various kinds of customer data. Some of these use-cases require a high request rate, low predictable latency, and reliability. The company wants to add a caching layer to support high read volumes. Which of the following AWS services would you recommend as a caching layer? Select two.",
       "imageQuestion": "",
       "correctAnswer1": "ElastiCache.",
       "correctAnswer2": "DynamoDB Accelerator (DAX).",
@@ -284,7 +312,9 @@
       "imageDescription": "",
       "questionNumber": "20",
       "id": "5703",
-      "tags": ["multi"]
+      "tags": [
+        "multi"
+      ]
     },
     {
       "questionText": "The company has defined different retention periods for different objects present in the S3, but the retention rules do not seem to work as expected. Which of the following options represent a valid configuration for setting up retention periods for objects. Select two.",
@@ -296,7 +326,9 @@
       "imageQuestion": "",
       "imageDescription": "",
       "id": "1e6b",
-      "tags": ["multi"]
+      "tags": [
+        "multi"
+      ]
     }
   ],
   "listOptionsMulti": [
@@ -358,7 +390,9 @@
       "imageDescription": "",
       "questionNumber": "50",
       "id": "50ae",
-      "tags": ["threeMulti"]
+      "tags": [
+        "threeMulti"
+      ]
     },
     {
       "questionText": "The DevOps team at an IT company is provisioning a two-tier application in a VPC with a public subnet and a private subnet. The team wants to use either a Network Address Translation (NAT) instance or a Network Address Translation (NAT) gateway in the public subnet to enable instances in the private subnet to initiate outbound IPv4 traffic to the internet but needs some technical assistance in terms of the configuration options available for the Network Address Translation (NAT) instance and the Network Address Translation (NAT) gateway. As a solutions architect, which of the following options would you identify as CORRECT? (Select three)",
@@ -371,7 +405,9 @@
       "imageDescription": "description100",
       "questionNumber": "100",
       "id": "100a",
-      "tags": ["threeMulti"]
+      "tags": [
+        "threeMulti"
+      ]
     }
   ],
   "listOptionsThreeMulti": [

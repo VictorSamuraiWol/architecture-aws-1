@@ -16,7 +16,7 @@ function Header() {
 
     const { staticListUsers, listUsers, getApi, setGetApi } = useContext(DataContext)
 
-    const { setLoginValidate, nameUser, setNameUser, truncatedText, mute, activePageFormsQuestionsOptions, setActivePauseTimer } = useOutletContext()
+    const { setLoginValidate, nameUser, setNameUser, truncatedText, mute, activePageFormsQuestionsOptions, setActivePauseTimer, setNumCorrectOption, setNumIncorrectOption } = useOutletContext()
 
     const [activeLinksHamburguer, setActiveLinkesHamburguer] = useState(false)
 
@@ -39,6 +39,10 @@ function Header() {
     function signOut() {
         setLoginValidate(false)
         setNameUser('')
+
+        // zerar variáveis do dataResults da página Base ao fazer logout
+        setNumCorrectOption(0)
+        setNumIncorrectOption(0)
 
     }
 

@@ -1178,7 +1178,7 @@ function ModalEditMenu({ questionMain, setQuestionMain, optionMain, setOptionMai
               specificStyles={styles.popupCheckModalForm} 
               activePopup={setActivePopupcheckAlternativeAnswerModalForms1}
               textPopup={`No alternative matching the answer (Answer : ${correctAnswerMain}) to question was found in the options. Please ensure that, before editing the question and the option, one of the alternatives is exactly the same as the answer to question. Then proceed with editing this question and the option. For more information, click the phrase below.`} 
-              textModalDescription={`(Solution 1) Include in the answer (Answer : ${correctAnswerMain}) to question the correct alternative from the option highlighted below: (Option A: ${optionAMain}), (Option B: ${optionBMain}), (Option C: ${optionCMain}), (Option D: ${optionDMain})${optionEMain !== '' ? ` or (Option E: ${optionEMain}).` : `.`} (Solution 2) Include in one of the alternatives of this option the answer, highlighted below: (Answer: ${correctAnswerMain}).`}
+              textModalDescription={`(Solution 1) Include in the answer (Answer : ${correctAnswerMain}) to question the correct alternative from the option highlighted below: (Option A: ${optionAMain}), (Option B: ${optionBMain}), (Option C: ${optionCMain}), (Option D: ${optionDMain})${optionEMain ? ` or (Option E: ${optionEMain}).` : `.`} (Solution 2) Include in one of the alternatives of this option the answer, highlighted below: (Answer: ${correctAnswerMain}).`}
             />
           }
 
