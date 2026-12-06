@@ -1,15 +1,19 @@
 {
   "listUsers": [
     {
-      "name": "Example",
-      "password": "Example",
-      "imageProfile": "none",
+      "name": "Victor",
+      "password": "Victor",
+      "imageProfile": "profileVictor",
+      "allAnsweredQuestions": [
+
+      ],
       "id": "1"
     },
     {
       "name": "ExampleLongLongLongLongText",
       "password": "ExampleLongLongLongLongText",
       "imageProfile": "none",
+      "allAnsweredQuestions": [],
       "id": "2"
     }
   ],

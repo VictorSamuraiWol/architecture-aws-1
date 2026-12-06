@@ -1,0 +1,250 @@
+.iconInfo {
+  display: flex;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, background 0.3s ease-in-out, border 0.3s ease-in-out, text-shadow 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.iconInfo:hover {
+  color: var(--color-third);
+  transform: scale(0.97);
+}
+
+.modalInfoUserOverlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.modalInfoUserContent {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  flex-direction: column;
+  gap: 32px;
+  position: absolute;
+  background: var(--color-third);
+  color: var(--color-first);
+  width: 60%;
+  padding: 24px 0;
+  border: 1px solid var(--color-second);
+  border-radius: 8px;
+  box-sizing: border-box;
+  box-shadow: 2px 2px 3px var(--color-fourth);
+}
+
+.modalInfoUserContent:focus {
+  outline: none;
+}
+
+.containerInfoUserModalDelete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-second);
+  box-sizing: border-box;
+}
+
+.infoUserModalText {
+  margin: 0;
+  cursor: default;
+}
+
+.infoUserModalDeleteIcon {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.infoUserModalDeleteIcon:hover {
+  transform: scale(0.94);
+}
+
+.containerInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 16px;
+  color: var(--color-first);
+  width: 100%;
+}
+
+.containerInfoNumberTexts {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--color-fourth);
+  width: 90%;
+  padding: 16px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.infoNumber {
+  color: var(--color-fourth);
+  background-color: var(--color-first);
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.containerTextsCorrectIncorrect {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 8px;
+}
+
+.textSubtitleAnsweredQuestions {
+  font-weight: bold;
+}
+
+.containerCorrectIncorrect {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 4px;
+}
+
+.textSubtitleQuestionNumbers {
+  display: flex;
+  justify-content: start;
+  width: 90%;
+  font-weight: bold;
+}
+
+.containerNumbers {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+  width: 90%;
+}
+
+.numbersCorrect {
+  color: var(--color-fourth);
+  background-color: var(--color-correct);
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: bold;
+}
+
+.numbersIncorrect {
+  color: var(--color-first);
+  background-color: var(--color-incorrect);
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-weight: bold;
+}
+
+.alertMessageNoDataFound {
+  color: var(--color-incorrect);
+  font-weight: bold;
+  background-color: var(--color-first);
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+
+.containerLegends {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 16px;
+  width: 90%;
+}
+
+.legends {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.iconColorCorrect {
+  color: var(--color-correct);
+}
+
+.iconColorIncorrect {
+  color: var(--color-incorrect);
+}
+
+/* Responsiveness */
+@media (min-width: 1440px) {
+  .infoUserModalText {
+    font-size: 3.5rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 2rem;
+  }
+
+}
+
+@media (max-width: 1440px) {
+  .infoUserModalText {
+    font-size: 3.5rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 2rem;
+  }
+
+}
+
+@media (max-width: 1280px) {
+  .infoUserModalText {
+    font-size: 3rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 1.8rem;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  .infoUserModalText {
+    font-size: 2.5rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 1.6rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .infoUserModalText {
+    font-size: 2.25rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 1.4rem;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .modalInfoUserContent {
+    width: 90%;
+  }
+
+  .infoUserModalText {
+    font-size: 1.75rem;
+  }
+
+  .infoUserModalDeleteIcon {
+    font-size: 1.2rem;
+  }
+
+}

@@ -30,16 +30,21 @@ export default function DataProvider({ children }) {
     const [putApi, setPutApi] = useState(false)
     const [deleteApi, setDeleteApi] = useState(false)
 
+    const [getApiUser, setGetApiUser] = useState(false)
+    const [postApiUser, setPostApiUser] = useState(false)
+
     const [ableDisableMenuTools, setAbleDisableMenuTools] = useState(styles.menuIcons) // capturando o estilo habilitado do menu inicialmente, usando contexto para que ele não restorne ao valor inicial, mesmo mudando de questão
 
     // Static Users
     const [staticListUsers] = useState([
         {
-            "name": "Victor",
-            "password": "Victor",
-            "imageProfile": "profileVictor",
+            "name": "Example",
+            "password": "Example",
+            "imageProfile": "none",
+            "allAnsweredQuestions": [],
             "id": "0"
         }
+
     ])
 
     // questão inicial estática
@@ -91,7 +96,7 @@ export default function DataProvider({ children }) {
 
         fetchDataUsers()
 
-    }, [])
+    }, [getApiUser, postApiUser])
 
     useEffect(() => {
         // dados da questão main
@@ -279,6 +284,10 @@ export default function DataProvider({ children }) {
                 listThreeMultiOptionsContextLength,
                 loading,
                 setLoading,
+                getApiUser, 
+                setGetApiUser,
+                postApiUser, 
+                setPostApiUser,
                 getApi, 
                 setGetApi,
                 postApi,

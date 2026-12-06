@@ -80,4 +80,4 @@ function ModalLogin({ staticListUsers, listUsers }) {
 
 }
 
-export default ModalLogin
+export default ModalLogin;

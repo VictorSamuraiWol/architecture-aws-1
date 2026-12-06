@@ -28,12 +28,13 @@ function MultiMain({
     const [deactiveAnswerBool, setDeactiveAnswerBool] = useState(false) // desativa a palavra 'true' das opções
     
     const { listUnicQuestionsContext, listMultiQuestionsContext, listThreeMultiQuestionsContext, listUnicOptionsContext, listMultiOptionsContext, 
-        listThreeMultiOptionsContext } = useContext(DataContext)
+        listThreeMultiOptionsContext, postApiUser, setPostApiUser } = useContext(DataContext)
 
     const { activePopupZeroTimerMultiAlert, setActivePopupZeroTimerMultiAlert, activePageMulti, activePageThreeMulti, questionAnswerButtonNextMultiAndThreeMulti, 
         setQuestionAnswerButtonNextMultiAndThreeMulti, setActivePauseTimer, zeroImage, listRemoveNumbersQuestions,setListRemoveNumbersQuestions, 
         setIndiceRandomList, setNewListNumbersQuestions, whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, setActivateNavigateDefault, 
-        setPathNavigate, optionNumberId, setOptionNumberId, activeSearchTools, questionFilter, optionFilter, setActiveSearchTools
+        setPathNavigate, optionNumberId, setOptionNumberId, activeSearchTools, questionFilter, optionFilter, setActiveSearchTools, currentUser, 
+        listAnswerCorrectIncorrect, setListAnswerCorrectIncorrect, questionCorrect
     } = useOutletContext()
 
     const [itens, setItens] = useState('') // captura os itens corretos
@@ -85,6 +86,36 @@ function MultiMain({
         }
 
     }, [listRemoveNumbersQuestions, listAllNumbersQuestions, setListRemoveNumbersQuestions])
+
+    // função utilizando PUT para alterar a lista de questões respondidas do usuário
+    async function onSaveModalUser(listAnsweredQuestions) {
+        const jsonBody = JSON.stringify({
+            name: currentUser.name,
+            password: currentUser.password,
+            imageProfile: currentUser.imageProfile,
+            allAnsweredQuestions: listAnsweredQuestions,
+            id: currentUser.id  
+        })
+        await fetch(`http://localhost:3001/listUsers/${currentUser.id}`, {
+        method: 'PUT',
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: jsonBody
+
+        })
+        .then((res) => res.json())
+        .then((data) => {
+            console.log(data)
+            setPostApiUser(!postApiUser)
+
+        }) 
+        .catch((error) => {
+            console.log(error)
+
+        })
+        
+    }
 
     function nextNewQuestion(activePopupDelete, number) {
         let listNumbers = listAllNumbersQuestions
@@ -159,6 +190,21 @@ function MultiMain({
                 }
         
                 setActivePauseTimer(false) // desativa o pause do Timer ao mudar de página retornando ao valor inicial, pois ao respoder ele sempre pausa
+
+                setListAnswerCorrectIncorrect((prev) => [...prev, {number: questionMulti.questionNumber, correct: questionCorrect}]) // atualizar a lista de questões respondidas (número e se esta correta ou errada)
+
+                if (listAnswerCorrectIncorrect.filter(q => q.number === questionMulti.questionNumber)[0]) { // se a questão já foi respondida antes será substituída pela nova resposta para não ter duplicação
+                    const orderlyWithoutRepeated = [...listAnswerCorrectIncorrect.filter(q => q.number !== questionMulti.questionNumber), {number: questionMulti.questionNumber, correct: questionCorrect}]
+                        .sort((a, b) => Number(a.number) - Number(b.number))
+
+                    onSaveModalUser(orderlyWithoutRepeated)
+
+                } else { // se não houver repetidas adiciona sem duplicação
+                    const orderly = [...listAnswerCorrectIncorrect, {number: questionMulti.questionNumber, correct: questionCorrect}].sort((a, b) => Number(a.number) - Number(b.number))
+    
+                    onSaveModalUser(orderly)
+
+                }
 
             }
 

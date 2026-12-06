@@ -5,6 +5,7 @@ import soundClick from '../../audios/clickAudio.mp3'
 import none from '../../imgs/profiles/none.png'
 import profileVictor from '../../imgs/profiles/profile-victor.png'
 import ButtonDefault from '../ButtonDefault'
+import ModalInfoUser from '../Modal/ModalInfoUser'
 import { Link, useOutletContext } from 'react-router-dom'
 import { RxHamburgerMenu } from "react-icons/rx"
 import { useContext, useState } from 'react'
@@ -14,11 +15,14 @@ function Header() {
 
     const audioClick = new Audio(soundClick) // armazena o som 'soundClick'
 
-    const { staticListUsers, listUsers, getApi, setGetApi } = useContext(DataContext)
+    const { getApi, setGetApi, listUnicQuestionsContext, listMultiQuestionsContext, listThreeMultiQuestionsContext } = useContext(DataContext)
 
-    const { setLoginValidate, nameUser, setNameUser, truncatedText, mute, activePageFormsQuestionsOptions, setActivePauseTimer, setNumCorrectOption, setNumIncorrectOption } = useOutletContext()
+    const { setLoginValidate, setNameUser, truncatedText, mute, activePageFormsQuestionsOptions, setActivePauseTimer, setNumCorrectOption, 
+        setNumIncorrectOption, currentUser, listAnswerCorrectIncorrect, setListAnswerCorrectIncorrect } = useOutletContext()
 
     const [activeLinksHamburguer, setActiveLinkesHamburguer] = useState(false)
+
+    const [listAllQuestions] = useState([...listUnicQuestionsContext, ...listMultiQuestionsContext, ...listThreeMultiQuestionsContext])
 
     // habilitar ou não os links de navegação ao clicar quando o menu hamburguer está ativado na resolução até 580px
     function ableLinks() {
@@ -77,9 +81,9 @@ function Header() {
                 }
 
                 <ul className={activeLinksHamburguer ? 
-                                styles.navBarHamburguer
-                                : 
-                                styles.navBar}
+                    styles.navBarHamburguer
+                    : 
+                    styles.navBar}
                 >
                     {!activePageFormsQuestionsOptions &&
                     <>
@@ -113,20 +117,27 @@ function Header() {
             </nav>
 
             {/* perfil do usuário logado */}
-            {[...staticListUsers, ...listUsers]
-                .filter(user => user.name.toLowerCase() === nameUser.toLowerCase().trim())
-                .map(user => (
+
             <div
-                key={user.name}
+                key={currentUser.name}
                 className={styles.containerLoginSignin}
             >
                 <div className={styles.containerLoginSigninImageName}>
-                {user.imageProfile && <img 
-                    src={imagesDescriptions[user.imageProfile]}
-                    className={styles.containerLoginSigninImageNameImg}
-                    alt='img perfil'
-                />}
-                    <p className={styles.containerLoginSigninImageNameLongText}>{truncatedText(user.name, 6)}</p>
+                    {currentUser.imageProfile && 
+                    <img
+                        src={imagesDescriptions[currentUser.imageProfile]}
+                        className={styles.containerLoginSigninImageNameImg}
+                        alt='img perfil'
+                    />}
+
+                    <p className={styles.containerLoginSigninImageNameLongText}>{truncatedText(currentUser.name, 6)}</p>
+
+                    <ModalInfoUser 
+                        currentUser={currentUser} 
+                        listAnswerCorrectIncorrect={listAnswerCorrectIncorrect} 
+                        setListAnswerCorrectIncorrect={setListAnswerCorrectIncorrect}
+                        listAllQuestions={listAllQuestions}
+                    />
 
                 </div>
 
@@ -142,11 +153,11 @@ function Header() {
                     
                 </Link>
 
-            </div>))}
+            </div>
             
         </div>
     )
 
 }
 
-export default Header
+export default Header;

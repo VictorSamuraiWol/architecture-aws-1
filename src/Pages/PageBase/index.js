@@ -1,12 +1,16 @@
 import styles from './PageBase.module.css'
 import NavigateDefault from '../../Components/NavigateDefault'
 import zeroImage from '../../imgs/zero-question.png'
-import { useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { BiSolidVolumeFull, BiSolidVolumeMute } from "react-icons/bi"
+import { DataContext } from '../../Components/DataContext'
 
 function PageBase() {
 
+    const { staticListUsers, listUsers } = useContext(DataContext)
+
+    const [currentUser, setCurrentUser] = useState('')
     const [nameUser, setNameUser] = useState('')
     const [loginValidate, setLoginValidate] = useState(false)
     const [activateNavigateDefault, setActivateNavigateDefault] = useState(false)
@@ -48,14 +52,32 @@ function PageBase() {
     const [whatNextOption, setWhatNextOption] = useState('')
     const [optionNumberId, setOptionNumberId] = useState([])
 
+    const [listAnswerCorrectIncorrect, setListAnswerCorrectIncorrect] = useState([])
+    const [questionCorrect, setQuestionCorrect] = useState(false)
+
     const dataResults = { // resultados estatísticos
         numCorrectOption, 
         numIncorrectOption, 
         allCorrectIncorrectResults: (numCorrectOption + numIncorrectOption), 
         pontuationResults: (numCorrectOption + numIncorrectOption > 0) ? `${Math.floor(Number((((numCorrectOption/(numCorrectOption + numIncorrectOption))*1000))))}/1000` : 0,
         performanceResults: (numCorrectOption + numIncorrectOption > 0) ? Number.isInteger(Number((((((numCorrectOption/(numCorrectOption+ numIncorrectOption))*1000))/1000)*100))) ? `${(((((numCorrectOption/(numCorrectOption+ numIncorrectOption))*1000))/1000)*100)}` : `${(((((numCorrectOption/(numCorrectOption+ numIncorrectOption))*1000))/1000)*100).toFixed(2)}` : 0
-        
+
     }
+
+    useEffect(() => {
+        if (nameUser) {
+        const listFilter = [...staticListUsers, ...listUsers].filter(u => u.name.toLowerCase() === nameUser.toLowerCase().trim())[0]
+            setCurrentUser(listFilter)
+
+        }
+
+    }, [staticListUsers, listUsers, nameUser])
+
+    useEffect(() => {
+        // atualizar a lista de todas as questões respondidas
+        currentUser?.allAnsweredQuestions && setListAnswerCorrectIncorrect([...currentUser.allAnsweredQuestions])
+
+    }, [currentUser?.allAnsweredQuestions])
 
     function validateSound() { // ativa ou desativa os sons e os icones dos sons
         mute === false 
@@ -168,8 +190,8 @@ function PageBase() {
             {/* <DataProvider> */}
             <>
                 <Outlet 
-                    context={{ nameUser, setNameUser, loginValidate, setLoginValidate, mute, numCorrectOption, setNumCorrectOption, 
-                        numIncorrectOption, setNumIncorrectOption, dataResults, activePageFormsQuestionsOptions, 
+                    context={{ currentUser, setCurrentUser, nameUser, setNameUser, loginValidate, setLoginValidate, mute, numCorrectOption, 
+                        setNumCorrectOption, numIncorrectOption, setNumIncorrectOption, dataResults, activePageFormsQuestionsOptions, 
                         setActivePageFormsQuestionsOptions, repeatedAlternativesDefault, checkAlternativeAnswerDefault, activePageDemo, 
                         setActivePageDemo, activePageMain, setActivePageMain, activePageMulti, setActivePageMulti, activePageThreeMulti, 
                         setActivePageThreeMulti, activePopupZeroTimerMainAlert, setActivePopupZeroTimerMainAlert, 
@@ -181,7 +203,8 @@ function PageBase() {
                         activePauseTimer, setActivePauseTimer, zeroImage, questionFilter, setQuestionFilter, optionFilter, setOptionFilter, 
                         activeSearchTools, setActiveSearchTools, activeTimerTools, setActiveTimerTools, listRemoveNumbersQuestions, setListRemoveNumbersQuestions, 
                         newListNumbersQuestions, setNewListNumbersQuestions, indiceRandomList, setIndiceRandomList,
-                        whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, optionNumberId, setOptionNumberId
+                        whatNextQuestion, setWhatNextQuestion, whatNextOption, setWhatNextOption, optionNumberId, setOptionNumberId,
+                        listAnswerCorrectIncorrect, setListAnswerCorrectIncorrect, questionCorrect, setQuestionCorrect
                     }}
                 />                
 

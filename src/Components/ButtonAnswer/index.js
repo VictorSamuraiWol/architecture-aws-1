@@ -17,7 +17,7 @@ function ButtonAnswer({
 
     // chamando algumas variáveis e as funções 'repeatedAlternativesDefault' e 'checkAlternativeAnswerDefault' através do 'useOutletContext' criada na PageBase
     const { mute, setNumCorrectOption, setNumIncorrectOption, repeatedAlternativesDefault, checkAlternativeAnswerDefault, activePageDemo, activePageMain, activePageMulti, 
-        activePageThreeMulti, setActivePauseTimer } = useOutletContext()
+        activePageThreeMulti, setActivePauseTimer, setQuestionCorrect } = useOutletContext()
 
     // variável para saber se foi ou não respondida a questão
     const [questionAnswer, setQuestionAnswer] = useState(false)
@@ -73,6 +73,7 @@ function ButtonAnswer({
             .filter(input => input.checked)
             .map(input => input.parentElement?.children[1].childNodes[3])[0]
 
+        let correct = false
         let correctItem = null
         let setterQuestionAnswer = false
         let setterQuestionAnswerButtonNextMain = false
@@ -114,7 +115,7 @@ function ButtonAnswer({
                         // estilizando o input correto
                         correctOptionInput?.classList.add(inputValidateStyle)
                         correctOptionInput?.classList.remove(inputColorStyle)
-
+ 
                         correctItem = correctOptionItem // capturar o item correto
                         setterQuestionAnswer = true // ao clicar no botão answer se torna 'true'                            
                         setterQuestionAnswerButtonNextMain = true // ao clicar no botão next e já estiver respondido se torna 'true'
@@ -133,12 +134,15 @@ function ButtonAnswer({
                             playErrorSound = true // toca o som de erro
 
                         } else {
+                            correct = true // se estiver correto
                             setterNumCorrectOption++ // incrementa '1' se responder correto
                             playCorrectSound = true // toca o som de acerto
 
                         }
                     }
                 }
+
+                setQuestionCorrect(correct) // captura a variável que mostra true ou false se respondeu certo ou errado respectivamente
 
                 if (correctItem) {
                     setItem(correctItem) // capturar o item correto
@@ -202,6 +206,7 @@ function ButtonAnswer({
 
         const allItens = [...captureOptionsNextMultiItens] // captura todos os itens    
 
+        let correct = false
         let correctItens = [] // para capturar os itens corretos
         let uniqueItens = [] // para retirar os itens duplicados
         let sortedItems = [] // ordenar os itens (a, b, c, d ou e)
@@ -245,11 +250,13 @@ function ButtonAnswer({
                         setterQuestionAnswerButtonNextMulti = true // ao clicar no botão next e já estiver respondido se torna 'true'
 
                         if (checkedParagraph[0].innerText.includes('true') && checkedParagraph[1].innerText.includes('true')) {
+                            correct = true // se estiver correto
+                            
                             playCorrectSound = true // toca o som de acerto
 
                             listCorrectText = ([checkedParagraph[0].children[2].innerText.replace("true", ""),
-                                            checkedParagraph[1].children[2].innerText.replace("true", "")    
-                                        ]) // replace será utilizado para remover o texto "true"
+                                    checkedParagraph[1].children[2].innerText.replace("true", "")    
+                                ]) // replace será utilizado para remover o texto "true"
 
                         }
 
@@ -289,6 +296,8 @@ function ButtonAnswer({
                     } 
 
                 }
+
+                setQuestionCorrect(correct) // captura a variável que mostra true ou false se respondeu certo ou errado respectivamente
 
                 // incremento da resposta correta ou errada
                 if (playCorrectSound) {
@@ -361,6 +370,7 @@ function ButtonAnswer({
 
         const allItens = [...captureOptionsNextMultiItens] // captura todos os itens    
 
+        let correct = false
         let correctItens = [] // para capturar os itens corretos
         let uniqueItens = [] // para retirar os itens duplicados
         let sortedItems = [] // ordenar os itens (a, b, c, d, e ou f)
@@ -404,6 +414,8 @@ function ButtonAnswer({
                         setterQuestionAnswerButtonNextThreeMulti = true // ao clicar no botão next e já estiver respondido se torna 'true'
 
                         if (checkedParagraph[0].innerText.includes('true') && checkedParagraph[1].innerText.includes('true') && checkedParagraph[2].innerText.includes('true')) {
+                            correct = true
+                            
                             playCorrectSound = true // toca o som de acerto
 
                             listCorrectText = ([checkedParagraph[0].children[2].innerText.replace("true", ""),
@@ -449,6 +461,8 @@ function ButtonAnswer({
                     }
 
                 }
+
+                setQuestionCorrect(correct) // captura a variável que mostra true ou false se respondeu certo ou errado respectivamente
 
                 // incremento da resposta correta ou errada
                 if (playCorrectSound) {
