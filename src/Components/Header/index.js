@@ -10,6 +10,7 @@ import { Link, useOutletContext } from 'react-router-dom'
 import { RxHamburgerMenu } from "react-icons/rx"
 import { useContext, useState } from 'react'
 import { DataContext } from '../DataContext'
+import { FiLogOut } from "react-icons/fi";
 
 function Header() {
 
@@ -150,6 +151,11 @@ function Header() {
                         />
 
                     </div>
+
+                    <FiLogOut 
+                        onClick={signOut}
+                        className={styles.iconSignout}
+                    />
                     
                 </Link>
 

@@ -29,3 +29,10 @@
     }
 
 }
+
+@media (max-width: 480px) {
+    .buttonDefault {
+        padding: 6px;
+    }
+
+}

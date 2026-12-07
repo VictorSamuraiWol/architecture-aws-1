@@ -1,5 +1,6 @@
 .iconInfo {
   display: flex;
+  font-size: 1rem;
   cursor: pointer;
   transition: color 0.3s ease-in-out, background 0.3s ease-in-out, border 0.3s ease-in-out, text-shadow 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
@@ -87,6 +88,17 @@
   padding: 16px;
   border-radius: 16px;
   box-sizing: border-box;
+  overflow-x: auto;  
+}
+
+.containerInfoNumberTexts::-webkit-scrollbar {
+  height: 3px;    
+  width: 3px;
+}
+
+.containerInfoNumberTexts::-webkit-scrollbar-thumb {    
+  background-color: var(--color-first);
+  border-radius: 6px;
 }
 
 .infoNumber {
@@ -128,8 +140,21 @@
   display: flex;
   justify-content: start;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   width: 90%;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.containerNumbers::-webkit-scrollbar {
+  height: 3px;    
+  width: 3px;
+}
+
+.containerNumbers::-webkit-scrollbar-thumb {    
+  background-color: var(--color-fourth);
+  border-radius: 6px;
 }
 
 .numbersCorrect {
@@ -213,6 +238,10 @@
 }
 
 @media (max-width: 1024px) {
+  .iconInfo {
+    font-size: 0.9rem;
+  }
+
   .infoUserModalText {
     font-size: 2.5rem;
   }
@@ -221,15 +250,41 @@
     font-size: 1.6rem;
   }
 
+  .containerInfo {
+    font-size: 0.9rem;
+  }
+
+  .infoNumber {
+    font-size: 2.8rem;
+    padding: 10px 22px;
+  }
+
 }
 
 @media (max-width: 768px) {
+  .iconInfo {
+    font-size: 0.8rem;
+  }
+
+  .modalInfoUserContent {
+    width: 70%;
+  }
+
   .infoUserModalText {
     font-size: 2.25rem;
   }
 
   .infoUserModalDeleteIcon {
     font-size: 1.4rem;
+  }
+
+  .containerInfoNumberTexts {
+    padding: 12px;
+  }
+
+  .infoNumber {
+    font-size: 2.5rem;
+    padding: 8px 20px;
   }
 
 }
@@ -243,8 +298,17 @@
     font-size: 1.75rem;
   }
 
-  .infoUserModalDeleteIcon {
-    font-size: 1.2rem;
+  .containerInfo {
+    font-size: 0.8rem;
+  }
+
+  .containerInfoNumberTexts {
+    padding: 8px;
+  }
+
+  .infoNumber {
+    font-size: 2.3rem;
+    padding: 6px 18px;
   }
 
 }

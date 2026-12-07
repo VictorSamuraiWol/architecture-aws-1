@@ -184,10 +184,6 @@
     display: flex;
   }
 
-  .imageReactModal {
-    display: flex;
-  }
-
   .showAllNamesAndPasswords {
     display: flex;
   }
@@ -211,10 +207,6 @@
 }
 
 @media (max-width: 480px) {
-  .imageReactModal {
-    display: none;
-  }
-
   .showAllNamesAndPasswords {
     display: none;
   }

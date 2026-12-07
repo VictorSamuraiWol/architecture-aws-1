@@ -86,14 +86,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 15%;
+  width: 18%;
   color: var(--color-fourth);
   background-image: url(../../imgs/bg-perfil-header.png);
   background-position: contain;
-  padding: 6px 8px;
+  padding: 4px 8px;
   border: 1px solid var(--color-fourth);
   border-radius: 8px;
-  box-shadow: 5px 5px 5px var(--color-third);
   transition: color 0.3s ease-in-out, background 0.3s ease-in-out, border 0.3s ease-in-out, text-shadow 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   z-index: 1;
 }
@@ -158,6 +157,11 @@
     background-color: var(--color-first);
 }
 
+.iconSignout {
+    display: none;
+    font-size: 1.2rem;
+}
+
 /* Responsividade */
 @media (min-width: 1441px) {
     .containerLoginSigninImageNameImg {
@@ -194,6 +198,10 @@
         font-size: 1.2rem;
     }
 
+    .containerLoginSignin {
+        gap: 8px;
+    }
+
     .containerLoginSigninImageNameImg {
         width: 35px;
     }
@@ -218,7 +226,9 @@
     }
 
     .containerLoginSignin {
-        gap: 16px;
+        gap: 12px;
+        width: max-content;
+        padding: 4px;
     }
 
     .containerLoginSigninImageNameImg {
@@ -244,12 +254,21 @@
         display: none;
     }
 
-    .containerLoginSignin {
-        width: 28%;
+    .containerLoginSigninImageName {
+        justify-content: center;
     }
 
     .containerLoginSigninImageNameImg {
         width: 25px;
+    }
+
+    .specificStylesSignoutButton {
+        display: none;
+    }
+
+    .iconSignout {
+        display: flex;
+        font-size: 1.2rem;
     }
     
 }
